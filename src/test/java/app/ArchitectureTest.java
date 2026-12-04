@@ -12,7 +12,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 /**
- * Enforces the architecture rule that the {@code model} and {@code logic} packages are
+ * Enforces the architecture rule that the {@code model}, {@code logic} and {@code util} packages are
  * pure Java with no JavaFX dependency, so they stay testable without the JavaFX toolkit.
  */
 class ArchitectureTest {
@@ -21,7 +21,7 @@ class ArchitectureTest {
     private static final Path MAIN_SOURCES = Path.of("src", "main", "java");
 
     @ParameterizedTest
-    @ValueSource(strings = {"model", "logic"})
+    @ValueSource(strings = {"model", "logic", "util"})
     void packageHasNoJavaFxImports(String packageName) throws IOException {
         Path packageDir = MAIN_SOURCES.resolve(packageName);
         assertTrue(Files.isDirectory(packageDir), "Missing package directory: " + packageDir);
