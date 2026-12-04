@@ -2,32 +2,38 @@ package app;
 
 import java.net.URL;
 
+import controller.EditorSession;
+import controller.MainController;
 import javafx.application.Application;
-import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
+import model.Room;
+import view.Dialogs;
+import view.MainView;
 
 /**
- * JavaFX application class that builds and shows the main window.
- *
- * <p>Phase 1 shows a placeholder window only; later phases replace the center content
- * with the room canvas, toolbars and analysis panels.</p>
+ * JavaFX application class: creates the editor session, the main view and the main controller,
+ * loads the stylesheet from the classpath, and shows the window.
  */
 public class MainApplication extends Application {
 
-    /** Title shown in the main window's title bar. */
+    /** Title shown in the main window's title bar before a file is opened. */
     public static final String APP_TITLE = "Visual Room Designer + Feng Shui & Ergonomics Analyzer";
 
-    /** Initial window width in pixels. */
-    private static final double INITIAL_WIDTH = 1200;
-
-    /** Initial window height in pixels. */
-    private static final double INITIAL_HEIGHT = 800;
-
     /** Classpath location of the application stylesheet. */
-    private static final String STYLESHEET_PATH = "/css/style.css";
+    public static final String STYLESHEET_PATH = "/styles/app.css";
+
+    /** Default room width for a new session (cm), a typical dorm room. */
+    public static final double DEFAULT_ROOM_WIDTH = 400;
+    /** Default room depth for a new session (cm). */
+    public static final double DEFAULT_ROOM_HEIGHT = 350;
+    /** Default furniture budget (THB). */
+    public static final double DEFAULT_BUDGET = 30_000;
+
+    private static final double INITIAL_WIDTH = 1400;
+    private static final double INITIAL_HEIGHT = 880;
+    private static final double MIN_WIDTH = 1100;
+    private static final double MIN_HEIGHT = 680;
 
     /**
      * Creates the application. Called by the JavaFX runtime; do not call directly.
@@ -46,26 +52,29 @@ public class MainApplication extends Application {
     }
 
     /**
-     * Builds the main scene and shows the primary stage.
+     * Builds the UI and shows the primary stage.
      *
      * @param primaryStage the primary stage supplied by the JavaFX runtime
      */
     @Override
     public void start(Stage primaryStage) {
-        Label placeholder = new Label(APP_TITLE);
-        placeholder.getStyleClass().add("placeholder-label");
+        URL stylesheetUrl = getClass().getResource(STYLESHEET_PATH);
+        String stylesheet = stylesheetUrl == null ? null : stylesheetUrl.toExternalForm();
 
-        BorderPane root = new BorderPane(placeholder);
-        BorderPane.setAlignment(placeholder, Pos.CENTER);
-
-        Scene scene = new Scene(root, INITIAL_WIDTH, INITIAL_HEIGHT);
-        URL stylesheet = getClass().getResource(STYLESHEET_PATH);
+        EditorSession session = new EditorSession(new Room(DEFAULT_ROOM_WIDTH, DEFAULT_ROOM_HEIGHT, DEFAULT_BUDGET));
+        MainView view = new MainView();
+        Scene scene = new Scene(view, INITIAL_WIDTH, INITIAL_HEIGHT);
         if (stylesheet != null) {
-            scene.getStylesheets().add(stylesheet.toExternalForm());
+            scene.getStylesheets().add(stylesheet);
         }
+        MainController controller = new MainController(primaryStage, view, session, new Dialogs(primaryStage, stylesheet));
 
         primaryStage.setTitle(APP_TITLE);
         primaryStage.setScene(scene);
+        primaryStage.setMinWidth(MIN_WIDTH);
+        primaryStage.setMinHeight(MIN_HEIGHT);
+        controller.start();
         primaryStage.show();
+        controller.fitZoomLater();
     }
 }
