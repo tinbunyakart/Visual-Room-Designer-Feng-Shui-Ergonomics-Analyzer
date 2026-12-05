@@ -31,15 +31,20 @@ class ObjectTypeTest {
     }
 
     @Test
-    @DisplayName("Categories group 13 furniture types (Bedroom 4, Living & Study 6, Storage & Decor 3) and 2 structures")
+    @DisplayName("Categories group 17 furniture types (Bedroom 5, Living & Study 6, Storage & Decor 4, Lighting & Appliances 2) and 2 structures")
     void categories() {
-        assertEquals(4, ObjectType.inCategory(ObjectType.Category.BEDROOM).size());
+        assertEquals(5, ObjectType.inCategory(ObjectType.Category.BEDROOM).size());
         assertEquals(6, ObjectType.inCategory(ObjectType.Category.LIVING_STUDY).size());
-        assertEquals(3, ObjectType.inCategory(ObjectType.Category.STORAGE_DECOR).size());
+        assertEquals(4, ObjectType.inCategory(ObjectType.Category.STORAGE_DECOR).size());
+        assertEquals(2, ObjectType.inCategory(ObjectType.Category.LIGHTING_APPLIANCES).size());
         assertEquals(2, ObjectType.inCategory(ObjectType.Category.STRUCTURE).size());
         assertInstanceOf(Furniture.class, ObjectType.SOFA.create(0, 0, 0));
         assertInstanceOf(Rug.class, ObjectType.RUG.create(0, 0, 0));
         assertInstanceOf(TVStand.class, ObjectType.TV_STAND.create(0, 0, 0));
+        assertInstanceOf(VanityTable.class, ObjectType.VANITY_TABLE.create(0, 0, 0));
+        assertInstanceOf(ShoeRack.class, ObjectType.SHOE_RACK.create(0, 0, 0));
+        assertInstanceOf(FloorLamp.class, ObjectType.FLOOR_LAMP.create(0, 0, 0));
+        assertInstanceOf(AirPurifier.class, ObjectType.AIR_PURIFIER.create(0, 0, 0));
     }
 
     @Test

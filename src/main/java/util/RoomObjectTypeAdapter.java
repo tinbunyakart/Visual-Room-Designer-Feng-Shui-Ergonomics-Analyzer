@@ -10,6 +10,7 @@ import com.google.gson.TypeAdapter;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 
+import model.AirPurifier;
 import model.Bed;
 import model.Bookshelf;
 import model.Chair;
@@ -17,14 +18,17 @@ import model.CoffeeTable;
 import model.Desk;
 import model.DiningTable;
 import model.Door;
+import model.FloorLamp;
 import model.Furniture;
 import model.Mirror;
 import model.Nightstand;
 import model.Plant;
 import model.RoomObject;
 import model.Rug;
+import model.ShoeRack;
 import model.Sofa;
 import model.TVStand;
+import model.VanityTable;
 import model.Wardrobe;
 import model.Window;
 
@@ -52,6 +56,9 @@ final class RoomObjectTypeAdapter extends TypeAdapter<RoomObject> {
     private static final String DRAWER_COUNT = "drawerCount";
     private static final String SHELF_COUNT = "shelfCount";
     private static final String ROUNDED = "rounded";
+    private static final String LIGHT_RADIUS = "lightRadiusCm";
+    private static final String COVERAGE_RADIUS = "coverageRadiusCm";
+    private static final String TIER_COUNT = "tierCount";
 
     /**
      * Writes one object as a JSON object.
@@ -81,6 +88,9 @@ final class RoomObjectTypeAdapter extends TypeAdapter<RoomObject> {
             case Nightstand nightstand -> out.name(DRAWER_COUNT).value(nightstand.getDrawerCount());
             case Bookshelf bookshelf -> out.name(SHELF_COUNT).value(bookshelf.getShelfCount());
             case CoffeeTable coffeeTable -> out.name(ROUNDED).value(coffeeTable.isRounded());
+            case FloorLamp lamp -> out.name(LIGHT_RADIUS).value(lamp.getLightRadiusCm());
+            case AirPurifier purifier -> out.name(COVERAGE_RADIUS).value(purifier.getCoverageRadiusCm());
+            case ShoeRack rack -> out.name(TIER_COUNT).value(rack.getTierCount());
             case Door door -> out.name(INWARD_OPENING).value(door.isInwardOpening());
             default -> { }
         }
@@ -131,6 +141,14 @@ final class RoomObjectTypeAdapter extends TypeAdapter<RoomObject> {
                 case Mirror.TYPE_NAME -> new Mirror(id, name, x, y, width, height, rotation, number(json, PRICE));
                 case Plant.TYPE_NAME -> new Plant(id, name, x, y, width, height, rotation, number(json, PRICE));
                 case Rug.TYPE_NAME -> new Rug(id, name, x, y, width, height, rotation, number(json, PRICE));
+                case FloorLamp.TYPE_NAME -> new FloorLamp(id, name, x, y, width, height, rotation,
+                        number(json, PRICE), number(json, LIGHT_RADIUS));
+                case AirPurifier.TYPE_NAME -> new AirPurifier(id, name, x, y, width, height, rotation,
+                        number(json, PRICE), number(json, COVERAGE_RADIUS));
+                case ShoeRack.TYPE_NAME -> new ShoeRack(id, name, x, y, width, height, rotation,
+                        number(json, PRICE), integer(json, TIER_COUNT));
+                case VanityTable.TYPE_NAME -> new VanityTable(id, name, x, y, width, height, rotation,
+                        number(json, PRICE));
                 case Door.TYPE_NAME -> new Door(id, name, x, y, width, height, rotation,
                         bool(json, INWARD_OPENING));
                 case Window.TYPE_NAME -> new Window(id, name, x, y, width, height, rotation);

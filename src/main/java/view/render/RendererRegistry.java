@@ -6,6 +6,7 @@ import java.util.Objects;
 
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
+import model.AirPurifier;
 import model.Bed;
 import model.Bookshelf;
 import model.Chair;
@@ -13,13 +14,16 @@ import model.CoffeeTable;
 import model.Desk;
 import model.DiningTable;
 import model.Door;
+import model.FloorLamp;
 import model.Mirror;
 import model.Nightstand;
 import model.Plant;
 import model.RoomObject;
 import model.Rug;
+import model.ShoeRack;
 import model.Sofa;
 import model.TVStand;
+import model.VanityTable;
 import model.Wardrobe;
 import model.Window;
 
@@ -60,6 +64,10 @@ public class RendererRegistry {
         registry.register(Mirror.class, new MirrorRenderer());
         registry.register(Plant.class, new PlantRenderer());
         registry.register(Rug.class, new RugRenderer());
+        registry.register(VanityTable.class, new VanityTableRenderer());
+        registry.register(ShoeRack.class, new ShoeRackRenderer());
+        registry.register(FloorLamp.class, new FloorLampRenderer());
+        registry.register(AirPurifier.class, new AirPurifierRenderer());
         registry.register(Door.class, new DoorRenderer());
         registry.register(Window.class, new WindowRenderer());
         return registry;

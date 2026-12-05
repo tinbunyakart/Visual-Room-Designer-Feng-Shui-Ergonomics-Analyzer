@@ -28,6 +28,10 @@ public enum ObjectType {
     MIRROR(Mirror.TYPE_NAME, Category.BEDROOM, Mirror.DEFAULT_WIDTH, Mirror.DEFAULT_HEIGHT,
             (x, y, r) -> new Mirror(newId(), Mirror.TYPE_NAME, x, y, Mirror.DEFAULT_WIDTH, Mirror.DEFAULT_HEIGHT, r,
                     Mirror.DEFAULT_PRICE)),
+    /** A dressing table with a built-in mirror. */
+    VANITY_TABLE(VanityTable.TYPE_NAME, Category.BEDROOM, VanityTable.DEFAULT_WIDTH, VanityTable.DEFAULT_HEIGHT,
+            (x, y, r) -> new VanityTable(newId(), VanityTable.TYPE_NAME, x, y, VanityTable.DEFAULT_WIDTH,
+                    VanityTable.DEFAULT_HEIGHT, r, VanityTable.DEFAULT_PRICE)),
     /** A work desk that needs natural light. */
     DESK(Desk.TYPE_NAME, Category.LIVING_STUDY, Desk.DEFAULT_WIDTH, Desk.DEFAULT_HEIGHT,
             (x, y, r) -> new Desk(newId(), Desk.TYPE_NAME, x, y, Desk.DEFAULT_WIDTH, Desk.DEFAULT_HEIGHT, r,
@@ -64,6 +68,19 @@ public enum ObjectType {
     RUG(Rug.TYPE_NAME, Category.STORAGE_DECOR, Rug.DEFAULT_WIDTH, Rug.DEFAULT_HEIGHT,
             (x, y, r) -> new Rug(newId(), Rug.TYPE_NAME, x, y, Rug.DEFAULT_WIDTH, Rug.DEFAULT_HEIGHT, r,
                     Rug.DEFAULT_PRICE)),
+    /** An entryway shoe rack. */
+    SHOE_RACK(ShoeRack.TYPE_NAME, Category.STORAGE_DECOR, ShoeRack.DEFAULT_WIDTH, ShoeRack.DEFAULT_HEIGHT,
+            (x, y, r) -> new ShoeRack(newId(), ShoeRack.TYPE_NAME, x, y, ShoeRack.DEFAULT_WIDTH,
+                    ShoeRack.DEFAULT_HEIGHT, r, ShoeRack.DEFAULT_PRICE, ShoeRack.DEFAULT_TIER_COUNT)),
+    /** A standing lamp that lights a circle around it. */
+    FLOOR_LAMP(FloorLamp.TYPE_NAME, Category.LIGHTING_APPLIANCES, FloorLamp.DEFAULT_WIDTH, FloorLamp.DEFAULT_HEIGHT,
+            (x, y, r) -> new FloorLamp(newId(), FloorLamp.TYPE_NAME, x, y, FloorLamp.DEFAULT_WIDTH,
+                    FloorLamp.DEFAULT_HEIGHT, r, FloorLamp.DEFAULT_PRICE, FloorLamp.DEFAULT_LIGHT_RADIUS)),
+    /** An indoor air purifier. */
+    AIR_PURIFIER(AirPurifier.TYPE_NAME, Category.LIGHTING_APPLIANCES, AirPurifier.DEFAULT_WIDTH,
+            AirPurifier.DEFAULT_HEIGHT,
+            (x, y, r) -> new AirPurifier(newId(), AirPurifier.TYPE_NAME, x, y, AirPurifier.DEFAULT_WIDTH,
+                    AirPurifier.DEFAULT_HEIGHT, r, AirPurifier.DEFAULT_PRICE, AirPurifier.DEFAULT_COVERAGE_RADIUS)),
     /** An inward-opening door. */
     DOOR(Door.TYPE_NAME, Category.STRUCTURE, Door.DEFAULT_WIDTH, RoomStructure.DEFAULT_THICKNESS,
             (x, y, r) -> new Door(newId(), Door.TYPE_NAME, x, y, Door.DEFAULT_WIDTH,
@@ -81,6 +98,8 @@ public enum ObjectType {
         LIVING_STUDY("Living & Study"),
         /** Shelving and decorative items. */
         STORAGE_DECOR("Storage & Decor"),
+        /** Lamps and household appliances. */
+        LIGHTING_APPLIANCES("Lighting & Appliances"),
         /** Doors and windows mounted on walls. */
         STRUCTURE("Doors & Windows");
 

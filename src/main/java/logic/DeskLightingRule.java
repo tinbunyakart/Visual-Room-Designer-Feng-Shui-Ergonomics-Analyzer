@@ -5,7 +5,9 @@ import java.util.Comparator;
 import java.util.List;
 
 import model.Desk;
+import model.FloorLamp;
 import model.Direction;
+import model.LightSource;
 import model.Room;
 import model.RuleViolation;
 import model.Severity;
@@ -18,9 +20,12 @@ import model.Window;
  *   <li>Window <b>behind</b> the user: glare and reflections on the screen, shadow on the desk.</li>
  *   <li>Window <b>in front of</b> the user: backlighting, so the bright window behind the
  *       screen causes eye strain.</li>
- *   <li>No window in range: insufficient natural light.</li>
+ *   <li>No window in range: insufficient light, <em>unless</em> an artificial
+ *       {@link LightSource} such as a {@link FloorLamp} illuminates the desk instead.</li>
  * </ul>
- * When several windows light the desk, the closest one decides the orientation check.
+ * When several windows light the desk, the closest one decides the orientation check. Lamps are
+ * found polymorphically through the {@code LightSource} interface, so any future artificial light
+ * source is honored without changing this rule.
  */
 public class DeskLightingRule implements RoomRule {
 
@@ -57,6 +62,9 @@ public class DeskLightingRule implements RoomRule {
     public List<RuleViolation> evaluate(Room room) {
         List<RuleViolation> violations = new ArrayList<>();
         List<Window> windows = room.getObjectsOfType(Window.class);
+        List<LightSource> artificialLights = room.getObjectsOfType(LightSource.class).stream()
+                .filter(source -> !source.isNaturalLight())
+                .toList();
         for (Desk desk : room.getObjectsOfType(Desk.class)) {
             if (!desk.requiresNaturalLight()) {
                 continue;
@@ -65,10 +73,13 @@ public class DeskLightingRule implements RoomRule {
                     .filter(w -> w.getLightZone().intersects(desk.getBounds()))
                     .toList();
             if (lighting.isEmpty()) {
+                if (artificialLights.stream().anyMatch(source -> source.illuminates(desk.getBounds()))) {
+                    continue;
+                }
                 violations.add(new RuleViolation(NAME, Severity.WARNING,
                         String.format("%s is not within %s of any window, so it gets too little natural light.",
                                 RuleText.label(desk), RuleText.cm(Window.LIGHT_DEPTH)),
-                        "Move the desk closer to a window, ideally with the window to your side.",
+                        "Move the desk closer to a window (ideally with the window to your side), or place a floor lamp next to it.",
                         List.of(desk.getId())));
                 continue;
             }

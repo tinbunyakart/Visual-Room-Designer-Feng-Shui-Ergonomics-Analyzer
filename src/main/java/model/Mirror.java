@@ -2,9 +2,9 @@ package model;
 
 /**
  * A full-length standing mirror. At rotation 0 the reflective glass faces south. The Feng Shui
- * analyzer checks that the glass does not face a bed.
+ * analyzer checks, through the {@link Reflective} interface, that the glass does not face a bed.
  */
-public class Mirror extends Furniture {
+public class Mirror extends Furniture implements Reflective {
 
     /** Type discriminator and display label. */
     public static final String TYPE_NAME = "Mirror";
@@ -55,18 +55,8 @@ public class Mirror extends Furniture {
      *
      * @return the facing direction
      */
+    @Override
     public Direction getReflectionDirection() {
         return getFacing();
-    }
-
-    /**
-     * Tests whether {@code target} is directly in front of the glass: beyond the mirror's front
-     * edge and in line with it.
-     *
-     * @param target the footprint to test
-     * @return {@code true} if the mirror reflects {@code target}
-     */
-    public boolean reflects(Rect target) {
-        return getReflectionDirection().isAhead(getBounds(), target);
     }
 }

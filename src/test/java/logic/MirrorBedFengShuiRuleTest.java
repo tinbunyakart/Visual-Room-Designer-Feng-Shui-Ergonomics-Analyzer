@@ -13,6 +13,7 @@ import model.Mirror;
 import model.Room;
 import model.RuleViolation;
 import model.Severity;
+import model.VanityTable;
 
 /**
  * Tests the Feng Shui rule that a mirror must not face a bed, and that the analyzer applies it only in
@@ -82,5 +83,41 @@ class MirrorBedFengShuiRuleTest {
         assertEquals(1, analyzer.analyze(room).getViolations().size());
         analyzer.setFengShuiEnabled(false);
         assertTrue(analyzer.analyze(room).getViolations().isEmpty());
+    }
+
+    @Test
+    @DisplayName("A vanity table whose built-in mirror faces the bed is flagged polymorphically via Reflective")
+    void vanityFacingBed() {
+        Bed bed = new Bed(100, 200);
+        VanityTable vanity = new VanityTable(130, 0);
+        room.addObject(bed);
+        room.addObject(vanity);
+        List<RuleViolation> violations = rule.evaluate(room);
+        assertEquals(1, violations.size());
+        assertEquals(Severity.WARNING, violations.get(0).getSeverity());
+        assertEquals(List.of(vanity.getId(), bed.getId()), violations.get(0).getObjectIds());
+        assertTrue(violations.get(0).getMessage().contains(VanityTable.TYPE_NAME));
+    }
+
+    @Test
+    @DisplayName("A mirror and a vanity table both facing the bed give one warning each")
+    void mirrorAndVanityFacingBed() {
+        room.addObject(new Bed(100, 200));
+        room.addObject(new Mirror(110, 0));
+        room.addObject(new VanityTable(170, 0));
+        assertEquals(2, rule.evaluate(room).size());
+    }
+
+    @Test
+    @DisplayName("A vanity table turned away from the bed passes, and Feng Shui mode off silences it")
+    void vanityTurnedAwayOrModeOff() {
+        room.addObject(new Bed(100, 200));
+        VanityTable vanity = new VanityTable(130, 0);
+        room.addObject(vanity);
+        RoomAnalyzer analyzer = new RoomAnalyzer(List.of(rule));
+        analyzer.setFengShuiEnabled(false);
+        assertTrue(analyzer.analyze(room).getViolations().isEmpty());
+        assertTrue(room.rotateObject(vanity.getId(), 180));
+        assertTrue(rule.evaluate(room).isEmpty());
     }
 }

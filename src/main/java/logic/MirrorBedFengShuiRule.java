@@ -5,17 +5,21 @@ import java.util.List;
 
 import model.Bed;
 import model.Mirror;
+import model.Reflective;
 import model.Room;
+import model.RoomObject;
 import model.RuleViolation;
 import model.Severity;
 
 /**
- * Feng Shui mirror placement rule: a mirror should not face a bed directly. Traditional Feng Shui
+ * Feng Shui mirror placement rule: no mirror should face a bed directly. Traditional Feng Shui
  * holds that a mirror reflecting the sleeper bounces energy around the bed and disturbs rest.
  *
- * <p>A mirror "faces" a bed when the bed lies beyond the mirror's reflective front edge and the two
- * are in line ({@link Mirror#reflects(model.Rect)}). Mirrors placed beside the bed, or turned to
- * face elsewhere, pass.</p>
+ * <p>The rule checks every {@link Reflective} object polymorphically, so a standing {@link Mirror}
+ * and the mirror of a {@link model.VanityTable} are evaluated by the same code. A reflective object
+ * "faces" a bed when the bed lies beyond its reflective front edge and the two are in line
+ * ({@link Reflective#reflects(model.Rect)}). Mirrors placed beside the bed, or turned to face
+ * elsewhere, pass.</p>
  */
 public class MirrorBedFengShuiRule implements RoomRule {
 
@@ -52,14 +56,17 @@ public class MirrorBedFengShuiRule implements RoomRule {
     public List<RuleViolation> evaluate(Room room) {
         List<RuleViolation> violations = new ArrayList<>();
         List<Bed> beds = room.getObjectsOfType(Bed.class);
-        for (Mirror mirror : room.getObjectsOfType(Mirror.class)) {
+        for (RoomObject object : room.getObjects()) {
+            if (!(object instanceof Reflective mirror)) {
+                continue;
+            }
             for (Bed bed : beds) {
                 if (mirror.reflects(bed.getBounds())) {
                     violations.add(new RuleViolation(NAME, Severity.WARNING,
                             String.format("%s faces %s directly, reflecting the sleeper.",
-                                    RuleText.label(mirror), RuleText.label(bed)),
+                                    RuleText.label(object), RuleText.label(bed)),
                             "Rotate the mirror or move it so its glass does not face the bed.",
-                            List.of(mirror.getId(), bed.getId())));
+                            List.of(object.getId(), bed.getId())));
                 }
             }
         }

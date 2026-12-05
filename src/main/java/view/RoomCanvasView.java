@@ -15,9 +15,11 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.TextAlignment;
 import javafx.scene.transform.Affine;
+import model.AirPurifier;
 import model.Bed;
 import model.Direction;
 import model.Door;
+import model.FloorLamp;
 import model.Furniture;
 import model.Rect;
 import model.Room;
@@ -57,6 +59,10 @@ public class RoomCanvasView extends Pane {
     private static final Color GRID_MAJOR = Color.web("#1f2937", 0.14);
     private static final Color DIMENSION_TEXT = Color.web("#64748b");
     private static final Color ACCENT = Color.web("#4f6bed");
+    private static final Color LAMP_RING = Color.web("#f59e0b", 0.75);
+    private static final Color LAMP_RING_FILL = Color.web("#ffd166", 0.12);
+    private static final Color PURIFIER_RING = Color.web("#14b8a6", 0.75);
+    private static final Color PURIFIER_RING_FILL = Color.web("#14b8a6", 0.07);
     private static final Color PROBLEM = Color.web("#e5484d");
     private static final Color HIGHLIGHT = Color.web("#ff8a00");
     private static final Color ENERGY = Color.web("#8b5cf6");
@@ -601,6 +607,7 @@ public class RoomCanvasView extends Pane {
             return;
         }
         Rect cm = preview != null && preview.objectId().equals(selectedId) ? preview.bounds() : selected.get().getBounds();
+        drawCoverageRing(gc, selected.get(), cm);
         Rect b = toPixels(cm);
         double pad = 4;
         gc.setStroke(ACCENT);
@@ -618,6 +625,42 @@ public class RoomCanvasView extends Pane {
             gc.setLineWidth(1.5);
             gc.strokeRect(c[0] - hs / 2, c[1] - hs / 2, hs, hs);
         }
+    }
+
+    /**
+     * Shows the reach of a selected lamp (warm illumination circle) or air purifier (dashed teal
+     * coverage ring), clipped to the room so the user can judge what it covers.
+     */
+    private void drawCoverageRing(GraphicsContext gc, RoomObject o, Rect boundsCm) {
+        double radiusCm;
+        Color fill;
+        Color stroke;
+        if (o instanceof FloorLamp lamp) {
+            radiusCm = lamp.getLightRadiusCm();
+            fill = LAMP_RING_FILL;
+            stroke = LAMP_RING;
+        } else if (o instanceof AirPurifier purifier) {
+            radiusCm = purifier.getCoverageRadiusCm();
+            fill = PURIFIER_RING_FILL;
+            stroke = PURIFIER_RING;
+        } else {
+            return;
+        }
+        double r = radiusCm * getScale();
+        double cx = px(boundsCm.centerX());
+        double cy = py(boundsCm.centerY());
+        gc.save();
+        gc.beginPath();
+        gc.rect(MARGIN, MARGIN, room.getWidth() * getScale(), room.getHeight() * getScale());
+        gc.clip();
+        gc.setFill(fill);
+        gc.fillOval(cx - r, cy - r, 2 * r, 2 * r);
+        gc.setStroke(stroke);
+        gc.setLineWidth(1.5);
+        gc.setLineDashes(8, 6);
+        gc.strokeOval(cx - r, cy - r, 2 * r, 2 * r);
+        gc.setLineDashes();
+        gc.restore();
     }
 
     private void drawPreview(GraphicsContext gc) {

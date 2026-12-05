@@ -16,6 +16,10 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import model.Bed;
+import model.VanityTable;
+import model.ShoeRack;
+import model.FloorLamp;
+import model.AirPurifier;
 import model.Bookshelf;
 import model.Chair;
 import model.CoffeeTable;
@@ -200,5 +204,48 @@ class RoomSerializerTest {
 
     private static String roomJson(String objects) {
         return "{\"formatVersion\":1,\"width\":400,\"height\":350,\"budget\":0,\"objects\":[" + objects + "]}";
+    }
+
+    @Test
+    @DisplayName("Round trip preserves every Phase 3.6 item and its specific fields")
+    void roundTripApplianceFurniture() {
+        Room original = new Room(500, 400, 30000);
+        original.addObject(new FloorLamp("lamp-1", "Reading lamp", 20, 20, 40, 40, 90, 1700, 180));
+        original.addObject(new AirPurifier("air-1", "HEPA", 200, 200, 35, 35, 0, 4200, 220));
+        original.addObject(new ShoeRack("shoe-1", "Entry rack", 400, 300, 80, 30, 180, 950, 4));
+        original.addObject(new VanityTable("van-1", "Dresser", 0, 300, 100, 45, 270, 5800));
+        String json = RoomSerializer.toJson(original);
+        assertTrue(json.contains("\"type\": \"Floor Lamp\""));
+        assertTrue(json.contains("\"lightRadiusCm\": 180"));
+        Room loaded = RoomSerializer.fromJson(json);
+
+        List<RoomObject> expected = original.getObjects();
+        List<RoomObject> actual = loaded.getObjects();
+        assertEquals(expected.size(), actual.size());
+        for (int i = 0; i < expected.size(); i++) {
+            assertSameObject(expected.get(i), actual.get(i));
+        }
+        assertEquals(180, assertInstanceOf(FloorLamp.class, actual.get(0)).getLightRadiusCm());
+        assertEquals(220, assertInstanceOf(AirPurifier.class, actual.get(1)).getCoverageRadiusCm());
+        assertEquals(4, assertInstanceOf(ShoeRack.class, actual.get(2)).getTierCount());
+        assertInstanceOf(VanityTable.class, actual.get(3));
+        assertEquals(original.getTotalCost(), loaded.getTotalCost());
+        assertEquals(json, RoomSerializer.toJson(loaded));
+    }
+
+    @Test
+    @DisplayName("Phase 3.6 items with missing or invalid specific fields are rejected")
+    void invalidApplianceFurniture() {
+        String base = "{\"type\":\"%s\",\"id\":\"x\",\"name\":\"X\",\"x\":0,\"y\":0,"
+                + "\"width\":40,\"height\":30,\"rotation\":0,\"price\":100%s}";
+        assertThrows(JsonParseException.class, () -> RoomSerializer.fromJson(roomJson(base.formatted("Floor Lamp", ""))));
+        assertThrows(JsonParseException.class,
+                () -> RoomSerializer.fromJson(roomJson(base.formatted("Floor Lamp", ",\"lightRadiusCm\":0"))));
+        assertThrows(JsonParseException.class,
+                () -> RoomSerializer.fromJson(roomJson(base.formatted("Air Purifier", ",\"coverageRadiusCm\":-5"))));
+        assertThrows(JsonParseException.class,
+                () -> RoomSerializer.fromJson(roomJson(base.formatted("Shoe Rack", ",\"tierCount\":2.5"))));
+        assertInstanceOf(VanityTable.class,
+                RoomSerializer.fromJson(roomJson(base.formatted("Vanity Table", ""))).getObjects().get(0));
     }
 }

@@ -131,4 +131,15 @@ public record Rect(double x, double y, double width, double height) {
     public double verticalGap(Rect other) {
         return Math.max(0.0, Math.max(other.y - bottom(), y - other.bottom()));
     }
+
+    /**
+     * Returns the shortest straight-line distance between the two rectangles' edges
+     * (0 if they touch or overlap).
+     *
+     * @param other the other rectangle
+     * @return the edge-to-edge distance in cm
+     */
+    public double distanceTo(Rect other) {
+        return Math.hypot(horizontalGap(other), verticalGap(other));
+    }
 }

@@ -44,8 +44,8 @@ public class RoomAnalyzer {
     }
 
     /**
-     * Creates the standard rule set: collision, walkway, door clearance, desk lighting, budget
-     * and the Feng Shui bed and mirror rules.
+     * Creates the standard rule set: collision, walkway, door clearance, desk lighting, air
+     * purifier and shoe rack placement, budget, and the Feng Shui bed and mirror rules.
      *
      * @return a new mutable list of rules
      */
@@ -55,6 +55,8 @@ public class RoomAnalyzer {
                 new WalkwayRule(),
                 new DoorClearanceRule(),
                 new DeskLightingRule(),
+                new AirPurifierRule(),
+                new ShoeRackPlacementRule(),
                 new BudgetRule(),
                 new BedDoorFengShuiRule(),
                 new MirrorBedFengShuiRule()));
