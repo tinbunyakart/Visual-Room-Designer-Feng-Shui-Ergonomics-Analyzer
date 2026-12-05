@@ -12,7 +12,9 @@ import model.RoomObject;
  *
  * <p>Two objects collide when their footprints overlap by a positive area and neither
  * {@link RoomObject#canOverlap(RoomObject) allows} the overlap (a chair may be tucked under a
- * desk, furniture may stand under a window). The class is stateless.</p>
+ * desk, furniture may stand under a window, anything may stand on a {@link model.Rug}). Because
+ * a rug allows overlaps, it never produces a false collision warning, yet {@link #findOutOfBounds(Room)}
+ * still reports it if it extends past the walls. The class is stateless.</p>
  */
 public final class CollisionDetector {
 

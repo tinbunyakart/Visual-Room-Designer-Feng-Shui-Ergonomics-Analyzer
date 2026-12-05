@@ -288,7 +288,8 @@ public class RoomCanvasView extends Pane {
 
     /**
      * Finds the topmost object under a room point. Doors and windows are tested first with a small
-     * tolerance because they are thin; furniture is tested from the last placed to the first.
+     * tolerance because they are thin; then standing furniture from the last placed to the first;
+     * floor coverings such as rugs last, because they are drawn underneath everything else.
      *
      * @param x room x (cm)
      * @param y room y (cm)
@@ -307,7 +308,13 @@ public class RoomCanvasView extends Pane {
         }
         for (int i = objects.size() - 1; i >= 0; i--) {
             RoomObject o = objects.get(i);
-            if (o instanceof Furniture && contains(o.getBounds(), x, y, 0)) {
+            if (o instanceof Furniture f && !f.isFloorCovering() && contains(o.getBounds(), x, y, 0)) {
+                return Optional.of(o);
+            }
+        }
+        for (int i = objects.size() - 1; i >= 0; i--) {
+            RoomObject o = objects.get(i);
+            if (o instanceof Furniture f && f.isFloorCovering() && contains(o.getBounds(), x, y, 0)) {
                 return Optional.of(o);
             }
         }
@@ -368,7 +375,14 @@ public class RoomCanvasView extends Pane {
             drawEnergyPaths(gc);
         }
         for (Furniture f : room.getFurniture()) {
-            drawObject(gc, f);
+            if (f.isFloorCovering()) {
+                drawObject(gc, f);
+            }
+        }
+        for (Furniture f : room.getFurniture()) {
+            if (!f.isFloorCovering()) {
+                drawObject(gc, f);
+            }
         }
         for (RoomStructure structure : room.getObjectsOfType(RoomStructure.class)) {
             drawWallOpening(gc, structure);

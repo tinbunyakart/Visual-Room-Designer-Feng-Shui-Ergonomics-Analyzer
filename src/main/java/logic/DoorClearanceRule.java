@@ -14,7 +14,8 @@ import model.Severity;
 /**
  * Checks that no furniture stands inside the swing area of an inward-opening door.
  * A fixed item blocking a door is an {@link Severity#ERROR} (a safety and usability hazard);
- * an easily movable item such as a chair is a {@link Severity#WARNING}.
+ * an easily movable item such as a chair is a {@link Severity#WARNING}. Flat floor coverings such as
+ * rugs do not obstruct the door and are ignored.
  */
 public class DoorClearanceRule implements RoomRule {
 
@@ -56,7 +57,7 @@ public class DoorClearanceRule implements RoomRule {
                 continue;
             }
             for (Furniture item : room.getFurniture()) {
-                if (item.getBounds().intersects(swing.get())) {
+                if (!item.isFloorCovering() && item.getBounds().intersects(swing.get())) {
                     Severity severity = item.isEasilyMovable() ? Severity.WARNING : Severity.ERROR;
                     violations.add(new RuleViolation(NAME, severity,
                             String.format("%s is inside the swing area of %s, so the door cannot open fully.",

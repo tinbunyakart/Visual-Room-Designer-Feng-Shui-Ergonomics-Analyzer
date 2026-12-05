@@ -1,7 +1,7 @@
 package model;
 
 /**
- * A light chair. It may be tucked under a desk (its footprint may overlap a {@link Desk})
+ * A light chair. It may be tucked under a desk or dining table (its footprint may overlap them)
  * and it is easily moved, so walkway checks do not treat it as a fixed obstacle.
  */
 public class Chair extends Furniture {
@@ -50,14 +50,15 @@ public class Chair extends Furniture {
     }
 
     /**
-     * A chair may be tucked under a desk.
+     * A chair may be tucked under furniture that allows it, such as a {@link Desk} or a
+     * {@link DiningTable} (decided polymorphically by {@link Furniture#canTuckChairUnder()}).
      *
      * @param other the other object
-     * @return {@code true} if {@code other} is a {@link Desk}
+     * @return {@code true} if {@code other} is furniture that accepts tucked chairs
      */
     @Override
     public boolean canOverlap(RoomObject other) {
-        return other instanceof Desk;
+        return other instanceof Furniture furniture && furniture.canTuckChairUnder();
     }
 
     /**

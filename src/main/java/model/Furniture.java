@@ -7,7 +7,9 @@ package model;
  * rules query instead of checking concrete types:</p>
  * <ul>
  *   <li>{@link #getRequiredFrontClearance()}: free space needed in front of the item to use it;</li>
- *   <li>{@link #isEasilyMovable()}: whether the item is light enough to be ignored as a fixed obstacle.</li>
+ *   <li>{@link #isEasilyMovable()}: whether the item is light enough to be ignored as a fixed obstacle;</li>
+ *   <li>{@link #isFloorCovering()}: whether the item lies flat on the floor and can be walked or stood on;</li>
+ *   <li>{@link #canTuckChairUnder()}: whether a chair may be pushed under the item.</li>
  * </ul>
  */
 public abstract class Furniture extends RoomObject implements Rotatable, Collidable, Priceable {
@@ -91,6 +93,28 @@ public abstract class Furniture extends RoomObject implements Rotatable, Collida
      * @return {@code true} if easily movable
      */
     public boolean isEasilyMovable() {
+        return false;
+    }
+
+    /**
+     * Tells whether this item lies flat on the floor (for example a {@link Rug}), so people can
+     * walk over it and other furniture may stand on top of it. Floor coverings are ignored as
+     * obstacles by the walkway and door-swing checks and do not reduce the usable floor area,
+     * but they still count toward the budget. The default is {@code false}.
+     *
+     * @return {@code true} if this item is a walkable floor covering
+     */
+    public boolean isFloorCovering() {
+        return false;
+    }
+
+    /**
+     * Tells whether a {@link Chair} may be tucked under this item (for example a {@link Desk} or a
+     * {@link DiningTable}). The default is {@code false}.
+     *
+     * @return {@code true} if chairs may overlap this item's footprint
+     */
+    public boolean canTuckChairUnder() {
         return false;
     }
 

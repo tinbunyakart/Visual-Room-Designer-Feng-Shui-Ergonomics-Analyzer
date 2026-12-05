@@ -11,12 +11,20 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 
 import model.Bed;
+import model.Bookshelf;
 import model.Chair;
+import model.CoffeeTable;
 import model.Desk;
+import model.DiningTable;
 import model.Door;
 import model.Furniture;
+import model.Mirror;
+import model.Nightstand;
+import model.Plant;
 import model.RoomObject;
+import model.Rug;
 import model.Sofa;
+import model.TVStand;
 import model.Wardrobe;
 import model.Window;
 
@@ -41,6 +49,9 @@ final class RoomObjectTypeAdapter extends TypeAdapter<RoomObject> {
     private static final String DOOR_CLEARANCE = "doorClearance";
     private static final String SEAT_COUNT = "seatCount";
     private static final String INWARD_OPENING = "inwardOpening";
+    private static final String DRAWER_COUNT = "drawerCount";
+    private static final String SHELF_COUNT = "shelfCount";
+    private static final String ROUNDED = "rounded";
 
     /**
      * Writes one object as a JSON object.
@@ -66,6 +77,10 @@ final class RoomObjectTypeAdapter extends TypeAdapter<RoomObject> {
         switch (object) {
             case Wardrobe wardrobe -> out.name(DOOR_CLEARANCE).value(wardrobe.getDoorClearance());
             case Sofa sofa -> out.name(SEAT_COUNT).value(sofa.getSeatCount());
+            case DiningTable table -> out.name(SEAT_COUNT).value(table.getSeatCount());
+            case Nightstand nightstand -> out.name(DRAWER_COUNT).value(nightstand.getDrawerCount());
+            case Bookshelf bookshelf -> out.name(SHELF_COUNT).value(bookshelf.getShelfCount());
+            case CoffeeTable coffeeTable -> out.name(ROUNDED).value(coffeeTable.isRounded());
             case Door door -> out.name(INWARD_OPENING).value(door.isInwardOpening());
             default -> { }
         }
@@ -104,6 +119,18 @@ final class RoomObjectTypeAdapter extends TypeAdapter<RoomObject> {
                         number(json, PRICE), number(json, DOOR_CLEARANCE));
                 case Sofa.TYPE_NAME -> new Sofa(id, name, x, y, width, height, rotation,
                         number(json, PRICE), (int) number(json, SEAT_COUNT));
+                case Nightstand.TYPE_NAME -> new Nightstand(id, name, x, y, width, height, rotation,
+                        number(json, PRICE), integer(json, DRAWER_COUNT));
+                case Bookshelf.TYPE_NAME -> new Bookshelf(id, name, x, y, width, height, rotation,
+                        number(json, PRICE), integer(json, SHELF_COUNT));
+                case TVStand.TYPE_NAME -> new TVStand(id, name, x, y, width, height, rotation, number(json, PRICE));
+                case CoffeeTable.TYPE_NAME -> new CoffeeTable(id, name, x, y, width, height, rotation,
+                        number(json, PRICE), bool(json, ROUNDED));
+                case DiningTable.TYPE_NAME -> new DiningTable(id, name, x, y, width, height, rotation,
+                        number(json, PRICE), integer(json, SEAT_COUNT));
+                case Mirror.TYPE_NAME -> new Mirror(id, name, x, y, width, height, rotation, number(json, PRICE));
+                case Plant.TYPE_NAME -> new Plant(id, name, x, y, width, height, rotation, number(json, PRICE));
+                case Rug.TYPE_NAME -> new Rug(id, name, x, y, width, height, rotation, number(json, PRICE));
                 case Door.TYPE_NAME -> new Door(id, name, x, y, width, height, rotation,
                         bool(json, INWARD_OPENING));
                 case Window.TYPE_NAME -> new Window(id, name, x, y, width, height, rotation);
@@ -132,6 +159,14 @@ final class RoomObjectTypeAdapter extends TypeAdapter<RoomObject> {
         } catch (NumberFormatException | UnsupportedOperationException | IllegalStateException e) {
             throw new JsonParseException("Field '" + key + "' must be a number", e);
         }
+    }
+
+    private static int integer(JsonObject json, String key) {
+        double value = number(json, key);
+        if (value != Math.rint(value)) {
+            throw new JsonParseException("Field '" + key + "' must be a whole number");
+        }
+        return (int) value;
     }
 
     private static boolean bool(JsonObject json, String key) {

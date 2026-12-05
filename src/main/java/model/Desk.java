@@ -70,6 +70,16 @@ public class Desk extends Furniture {
     }
 
     /**
+     * A chair may be tucked under a desk.
+     *
+     * @return always {@code true}
+     */
+    @Override
+    public boolean canTuckChairUnder() {
+        return true;
+    }
+
+    /**
      * Returns the seating space needed in front of the desk.
      *
      * @return {@link #SEATING_CLEARANCE}

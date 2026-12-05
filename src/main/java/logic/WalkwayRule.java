@@ -21,7 +21,8 @@ import model.Severity;
  *       wider than 0 but narrower than the minimum walkway (default 60 cm, the common
  *       ergonomic minimum for a one-person passage).</li>
  * </ol>
- * Easily movable furniture such as chairs is ignored as an obstacle.
+ * Easily movable furniture such as chairs, and walkable floor coverings such as rugs, are ignored
+ * as obstacles.
  */
 public class WalkwayRule implements RoomRule {
 
@@ -82,7 +83,9 @@ public class WalkwayRule implements RoomRule {
      */
     @Override
     public List<RuleViolation> evaluate(Room room) {
-        List<Furniture> fixed = room.getFurniture().stream().filter(f -> !f.isEasilyMovable()).toList();
+        List<Furniture> fixed = room.getFurniture().stream()
+                .filter(f -> !f.isEasilyMovable() && !f.isFloorCovering())
+                .toList();
         List<RuleViolation> violations = new ArrayList<>();
         Set<String> reportedPairs = new HashSet<>();
 

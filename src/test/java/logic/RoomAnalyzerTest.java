@@ -63,10 +63,11 @@ class RoomAnalyzerTest {
     }
 
     @Test
-    @DisplayName("Default rule set contains all six rules")
+    @DisplayName("Default rule set contains all seven rules, including the mirror Feng Shui rule")
     void defaultRules() {
-        assertEquals(6, RoomAnalyzer.createDefaultRules().size());
-        assertEquals(6, new RoomAnalyzer().getRules().size());
+        assertEquals(7, RoomAnalyzer.createDefaultRules().size());
+        assertEquals(7, new RoomAnalyzer().getRules().size());
+        assertTrue(RoomAnalyzer.createDefaultRules().stream().anyMatch(r -> r instanceof MirrorBedFengShuiRule));
     }
 
     @Test

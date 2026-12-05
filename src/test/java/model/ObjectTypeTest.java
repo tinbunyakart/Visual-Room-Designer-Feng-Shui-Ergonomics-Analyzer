@@ -31,11 +31,15 @@ class ObjectTypeTest {
     }
 
     @Test
-    @DisplayName("Categories split 5 furniture types from 2 structures")
+    @DisplayName("Categories group 13 furniture types (Bedroom 4, Living & Study 6, Storage & Decor 3) and 2 structures")
     void categories() {
-        assertEquals(5, ObjectType.inCategory(ObjectType.Category.FURNITURE).size());
+        assertEquals(4, ObjectType.inCategory(ObjectType.Category.BEDROOM).size());
+        assertEquals(6, ObjectType.inCategory(ObjectType.Category.LIVING_STUDY).size());
+        assertEquals(3, ObjectType.inCategory(ObjectType.Category.STORAGE_DECOR).size());
         assertEquals(2, ObjectType.inCategory(ObjectType.Category.STRUCTURE).size());
         assertInstanceOf(Furniture.class, ObjectType.SOFA.create(0, 0, 0));
+        assertInstanceOf(Rug.class, ObjectType.RUG.create(0, 0, 0));
+        assertInstanceOf(TVStand.class, ObjectType.TV_STAND.create(0, 0, 0));
     }
 
     @Test

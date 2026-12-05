@@ -13,25 +13,57 @@ import java.util.UUID;
 public enum ObjectType {
 
     /** A bed with headboard and foot orientation. */
-    BED(Bed.TYPE_NAME, Category.FURNITURE, Bed.DEFAULT_WIDTH, Bed.DEFAULT_HEIGHT,
+    BED(Bed.TYPE_NAME, Category.BEDROOM, Bed.DEFAULT_WIDTH, Bed.DEFAULT_HEIGHT,
             (x, y, r) -> new Bed(newId(), Bed.TYPE_NAME, x, y, Bed.DEFAULT_WIDTH, Bed.DEFAULT_HEIGHT, r,
                     Bed.DEFAULT_PRICE)),
-    /** A work desk that needs natural light. */
-    DESK(Desk.TYPE_NAME, Category.FURNITURE, Desk.DEFAULT_WIDTH, Desk.DEFAULT_HEIGHT,
-            (x, y, r) -> new Desk(newId(), Desk.TYPE_NAME, x, y, Desk.DEFAULT_WIDTH, Desk.DEFAULT_HEIGHT, r,
-                    Desk.DEFAULT_PRICE)),
+    /** A bedside table with drawers. */
+    NIGHTSTAND(Nightstand.TYPE_NAME, Category.BEDROOM, Nightstand.DEFAULT_WIDTH, Nightstand.DEFAULT_HEIGHT,
+            (x, y, r) -> new Nightstand(newId(), Nightstand.TYPE_NAME, x, y, Nightstand.DEFAULT_WIDTH,
+                    Nightstand.DEFAULT_HEIGHT, r, Nightstand.DEFAULT_PRICE, Nightstand.DEFAULT_DRAWER_COUNT)),
     /** A wardrobe with hinged doors. */
-    WARDROBE(Wardrobe.TYPE_NAME, Category.FURNITURE, Wardrobe.DEFAULT_WIDTH, Wardrobe.DEFAULT_HEIGHT,
+    WARDROBE(Wardrobe.TYPE_NAME, Category.BEDROOM, Wardrobe.DEFAULT_WIDTH, Wardrobe.DEFAULT_HEIGHT,
             (x, y, r) -> new Wardrobe(newId(), Wardrobe.TYPE_NAME, x, y, Wardrobe.DEFAULT_WIDTH,
                     Wardrobe.DEFAULT_HEIGHT, r, Wardrobe.DEFAULT_PRICE, Wardrobe.DEFAULT_DOOR_CLEARANCE)),
-    /** A multi-seat sofa. */
-    SOFA(Sofa.TYPE_NAME, Category.FURNITURE, Sofa.DEFAULT_WIDTH, Sofa.DEFAULT_HEIGHT,
-            (x, y, r) -> new Sofa(newId(), Sofa.TYPE_NAME, x, y, Sofa.DEFAULT_WIDTH, Sofa.DEFAULT_HEIGHT, r,
-                    Sofa.DEFAULT_PRICE, Sofa.DEFAULT_SEAT_COUNT)),
+    /** A full-length standing mirror. */
+    MIRROR(Mirror.TYPE_NAME, Category.BEDROOM, Mirror.DEFAULT_WIDTH, Mirror.DEFAULT_HEIGHT,
+            (x, y, r) -> new Mirror(newId(), Mirror.TYPE_NAME, x, y, Mirror.DEFAULT_WIDTH, Mirror.DEFAULT_HEIGHT, r,
+                    Mirror.DEFAULT_PRICE)),
+    /** A work desk that needs natural light. */
+    DESK(Desk.TYPE_NAME, Category.LIVING_STUDY, Desk.DEFAULT_WIDTH, Desk.DEFAULT_HEIGHT,
+            (x, y, r) -> new Desk(newId(), Desk.TYPE_NAME, x, y, Desk.DEFAULT_WIDTH, Desk.DEFAULT_HEIGHT, r,
+                    Desk.DEFAULT_PRICE)),
     /** A light chair. */
-    CHAIR(Chair.TYPE_NAME, Category.FURNITURE, Chair.DEFAULT_WIDTH, Chair.DEFAULT_HEIGHT,
+    CHAIR(Chair.TYPE_NAME, Category.LIVING_STUDY, Chair.DEFAULT_WIDTH, Chair.DEFAULT_HEIGHT,
             (x, y, r) -> new Chair(newId(), Chair.TYPE_NAME, x, y, Chair.DEFAULT_WIDTH, Chair.DEFAULT_HEIGHT, r,
                     Chair.DEFAULT_PRICE)),
+    /** A multi-seat sofa. */
+    SOFA(Sofa.TYPE_NAME, Category.LIVING_STUDY, Sofa.DEFAULT_WIDTH, Sofa.DEFAULT_HEIGHT,
+            (x, y, r) -> new Sofa(newId(), Sofa.TYPE_NAME, x, y, Sofa.DEFAULT_WIDTH, Sofa.DEFAULT_HEIGHT, r,
+                    Sofa.DEFAULT_PRICE, Sofa.DEFAULT_SEAT_COUNT)),
+    /** A low coffee table. */
+    COFFEE_TABLE(CoffeeTable.TYPE_NAME, Category.LIVING_STUDY, CoffeeTable.DEFAULT_WIDTH, CoffeeTable.DEFAULT_HEIGHT,
+            (x, y, r) -> new CoffeeTable(newId(), CoffeeTable.TYPE_NAME, x, y, CoffeeTable.DEFAULT_WIDTH,
+                    CoffeeTable.DEFAULT_HEIGHT, r, CoffeeTable.DEFAULT_PRICE, false)),
+    /** A media console with a TV. */
+    TV_STAND(TVStand.TYPE_NAME, Category.LIVING_STUDY, TVStand.DEFAULT_WIDTH, TVStand.DEFAULT_HEIGHT,
+            (x, y, r) -> new TVStand(newId(), TVStand.TYPE_NAME, x, y, TVStand.DEFAULT_WIDTH,
+                    TVStand.DEFAULT_HEIGHT, r, TVStand.DEFAULT_PRICE)),
+    /** A larger multi-purpose table. */
+    DINING_TABLE(DiningTable.TYPE_NAME, Category.LIVING_STUDY, DiningTable.DEFAULT_WIDTH, DiningTable.DEFAULT_HEIGHT,
+            (x, y, r) -> new DiningTable(newId(), DiningTable.TYPE_NAME, x, y, DiningTable.DEFAULT_WIDTH,
+                    DiningTable.DEFAULT_HEIGHT, r, DiningTable.DEFAULT_PRICE, DiningTable.DEFAULT_SEAT_COUNT)),
+    /** A shelving unit. */
+    BOOKSHELF(Bookshelf.TYPE_NAME, Category.STORAGE_DECOR, Bookshelf.DEFAULT_WIDTH, Bookshelf.DEFAULT_HEIGHT,
+            (x, y, r) -> new Bookshelf(newId(), Bookshelf.TYPE_NAME, x, y, Bookshelf.DEFAULT_WIDTH,
+                    Bookshelf.DEFAULT_HEIGHT, r, Bookshelf.DEFAULT_PRICE, Bookshelf.DEFAULT_SHELF_COUNT)),
+    /** A potted indoor plant. */
+    PLANT(Plant.TYPE_NAME, Category.STORAGE_DECOR, Plant.DEFAULT_WIDTH, Plant.DEFAULT_HEIGHT,
+            (x, y, r) -> new Plant(newId(), Plant.TYPE_NAME, x, y, Plant.DEFAULT_WIDTH, Plant.DEFAULT_HEIGHT, r,
+                    Plant.DEFAULT_PRICE)),
+    /** A walkable floor carpet. */
+    RUG(Rug.TYPE_NAME, Category.STORAGE_DECOR, Rug.DEFAULT_WIDTH, Rug.DEFAULT_HEIGHT,
+            (x, y, r) -> new Rug(newId(), Rug.TYPE_NAME, x, y, Rug.DEFAULT_WIDTH, Rug.DEFAULT_HEIGHT, r,
+                    Rug.DEFAULT_PRICE)),
     /** An inward-opening door. */
     DOOR(Door.TYPE_NAME, Category.STRUCTURE, Door.DEFAULT_WIDTH, RoomStructure.DEFAULT_THICKNESS,
             (x, y, r) -> new Door(newId(), Door.TYPE_NAME, x, y, Door.DEFAULT_WIDTH,
@@ -43,8 +75,12 @@ public enum ObjectType {
 
     /** Palette groups. */
     public enum Category {
-        /** Movable, priced furniture. */
-        FURNITURE("Furniture"),
+        /** Sleeping and dressing furniture. */
+        BEDROOM("Bedroom"),
+        /** Seating, tables and work furniture. */
+        LIVING_STUDY("Living & Study"),
+        /** Shelving and decorative items. */
+        STORAGE_DECOR("Storage & Decor"),
         /** Doors and windows mounted on walls. */
         STRUCTURE("Doors & Windows");
 

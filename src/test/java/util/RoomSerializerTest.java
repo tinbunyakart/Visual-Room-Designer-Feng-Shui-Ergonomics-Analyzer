@@ -16,13 +16,21 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import model.Bed;
+import model.Bookshelf;
 import model.Chair;
+import model.CoffeeTable;
 import model.Desk;
+import model.DiningTable;
 import model.Door;
 import model.Furniture;
+import model.Mirror;
+import model.Nightstand;
+import model.Plant;
 import model.Room;
 import model.RoomObject;
+import model.Rug;
 import model.Sofa;
+import model.TVStand;
 import model.Wardrobe;
 import model.Window;
 
@@ -41,6 +49,20 @@ class RoomSerializerTest {
         room.addObject(new Sofa("sofa-1", "Couch", 200, 250, 200, 90, 0, 12000, 2));
         room.addObject(new Door("door-1", "Entrance", 490, 100, 90, 10, 90, false));
         room.addObject(new Window("window-1", "North window", 180, 0, 120, 10, 0));
+        return room;
+    }
+
+    /** A room holding one of each Phase 3.5 furniture type, with non-default extra fields. */
+    private static Room extendedRoom() {
+        Room room = new Room(600, 500, 80000);
+        room.addObject(new Rug("rug-1", "Living rug", 200, 200, 240, 160, 90, 3200));
+        room.addObject(new Nightstand("ns-1", "Left nightstand", 0, 0, 45, 40, 0, 1100, 3));
+        room.addObject(new Bookshelf("shelf-1", "Tall shelf", 100, 0, 90, 35, 0, 2600, 6));
+        room.addObject(new TVStand("tv-1", "Media console", 400, 0, 160, 45, 180, 4800));
+        room.addObject(new CoffeeTable("ct-1", "Oval table", 260, 260, 100, 60, 0, 2100, true));
+        room.addObject(new DiningTable("dt-1", "Dining", 0, 300, 160, 90, 0, 7000, 6));
+        room.addObject(new Mirror("mirror-1", "Hall mirror", 550, 200, 50, 30, 270, 1900));
+        room.addObject(new Plant("plant-1", "Monstera", 550, 450, 45, 45, 0, 650));
         return room;
     }
 
@@ -76,6 +98,53 @@ class RoomSerializerTest {
         assertEquals(70, assertInstanceOf(Wardrobe.class, actual.get(3)).getDoorClearance());
         assertEquals(2, assertInstanceOf(Sofa.class, actual.get(4)).getSeatCount());
         assertEquals(false, assertInstanceOf(Door.class, actual.get(5)).isInwardOpening());
+    }
+
+    @Test
+    @DisplayName("Round trip preserves every Phase 3.5 furniture type and its specific fields")
+    void roundTripNewFurniture() {
+        Room original = extendedRoom();
+        Room loaded = RoomSerializer.fromJson(RoomSerializer.toJson(original));
+
+        assertEquals(original.getTotalCost(), loaded.getTotalCost());
+        List<RoomObject> expected = original.getObjects();
+        List<RoomObject> actual = loaded.getObjects();
+        assertEquals(expected.size(), actual.size());
+        for (int i = 0; i < expected.size(); i++) {
+            assertSameObject(expected.get(i), actual.get(i));
+        }
+        assertInstanceOf(Rug.class, actual.get(0));
+        assertEquals(3, assertInstanceOf(Nightstand.class, actual.get(1)).getDrawerCount());
+        assertEquals(6, assertInstanceOf(Bookshelf.class, actual.get(2)).getShelfCount());
+        assertInstanceOf(TVStand.class, actual.get(3));
+        assertTrue(assertInstanceOf(CoffeeTable.class, actual.get(4)).isRounded());
+        assertEquals(6, assertInstanceOf(DiningTable.class, actual.get(5)).getSeatCount());
+        assertInstanceOf(Mirror.class, actual.get(6));
+        assertInstanceOf(Plant.class, actual.get(7));
+        assertEquals(RoomSerializer.toJson(original), RoomSerializer.toJson(loaded));
+    }
+
+    @Test
+    @DisplayName("Furniture standing on a rug loads without being rejected")
+    void rugOverlapLoads() {
+        Room loaded = RoomSerializer.fromJson(RoomSerializer.toJson(extendedRoom()));
+        assertEquals(8, loaded.getObjectCount());
+    }
+
+    @Test
+    @DisplayName("New types with missing or invalid specific fields are rejected")
+    void invalidNewFurniture() {
+        String base = "{\"type\":\"%s\",\"id\":\"x\",\"name\":\"X\",\"x\":0,\"y\":0,"
+                + "\"width\":50,\"height\":40,\"rotation\":0,\"price\":100%s}";
+        assertThrows(JsonParseException.class, () -> RoomSerializer.fromJson(roomJson(base.formatted("Nightstand", ""))));
+        assertThrows(JsonParseException.class,
+                () -> RoomSerializer.fromJson(roomJson(base.formatted("Nightstand", ",\"drawerCount\":1.5"))));
+        assertThrows(JsonParseException.class,
+                () -> RoomSerializer.fromJson(roomJson(base.formatted("Bookshelf", ",\"shelfCount\":0"))));
+        assertThrows(JsonParseException.class,
+                () -> RoomSerializer.fromJson(roomJson(base.formatted("Dining Table", ",\"seatCount\":0"))));
+        assertThrows(JsonParseException.class, () -> RoomSerializer.fromJson(roomJson(base.formatted("Coffee Table", ""))));
+        assertInstanceOf(Plant.class, RoomSerializer.fromJson(roomJson(base.formatted("Plant", ""))).getObjects().get(0));
     }
 
     @Test

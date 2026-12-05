@@ -33,7 +33,8 @@ public final class RoomMetrics {
     }
 
     /**
-     * Returns the floor area covered by furniture (doors and windows do not count).
+     * Returns the floor area covered by furniture. Doors, windows and walkable floor coverings such
+     * as rugs do not count, because the floor under them is still usable.
      *
      * @param room the room
      * @return area in cm²
@@ -42,6 +43,9 @@ public final class RoomMetrics {
         List<Rect> clipped = new ArrayList<>();
         Rect floor = room.getBounds();
         for (Furniture f : room.getFurniture()) {
+            if (f.isFloorCovering()) {
+                continue;
+            }
             Rect b = f.getBounds();
             double x1 = Math.max(b.x(), floor.x());
             double y1 = Math.max(b.y(), floor.y());
