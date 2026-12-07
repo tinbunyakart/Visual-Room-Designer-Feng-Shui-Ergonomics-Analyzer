@@ -85,7 +85,7 @@ The score starts at 100. Each ERROR subtracts 25, each WARNING 10, and INFO mess
 You only need Java 25. JavaFX is already bundled in the jar.
 
 ```
-java -jar release/VisualRoomDesigner.jar
+java -jar jar/VisualRoomDesigner.jar
 ```
 
 The jar includes JavaFX libraries for macOS (Apple Silicon and Intel) and Windows, and runs from any folder.
@@ -155,25 +155,25 @@ src/main/java/
 
 ## UML Diagrams
 
-The class diagrams are split by package so each one stays readable. Each diagram has a PlantUML source (`.puml`) next to its rendered image (`.png`) in the repository root.
+The class diagrams are split by package so each one stays readable. Each diagram has a PlantUML source (`.puml`) next to its rendered image (`.png`) in the [`UML/`](UML) folder.
 
 | Diagram | Contents |
 |---|---|
-| [UML_MODEL_CORE_1](UML_MODEL_CORE_1.png) | `RoomObject`, `Furniture`, `RoomStructure` and the `Rotatable`, `Collidable`, `Priceable` interfaces |
-| [UML_MODEL_CORE_2](UML_MODEL_CORE_2.png) | `Room`, `Rect`, `Door`, `Window` and `LightSource` |
-| [UML_MODEL_CORE_3](UML_MODEL_CORE_3.png) | `AnalysisResult`, `RuleViolation`, `Severity`, `Direction` and `ObjectType` |
-| [UML_MODEL_FURNITURE_1](UML_MODEL_FURNITURE_1.png) | `Bed`, `Desk`, `Wardrobe`, `Chair`, `Nightstand` |
-| [UML_MODEL_FURNITURE_2](UML_MODEL_FURNITURE_2.png) | `Sofa`, `Bookshelf`, `TVStand`, `CoffeeTable`, `DiningTable`, `Plant` |
-| [UML_MODEL_FURNITURE_SPEC](UML_MODEL_FURNITURE_SPEC.png) | `Mirror`, `VanityTable`, `Rug`, `FloorLamp`, `AirPurifier`, `ShoeRack` with `Reflective` and `LightSource` |
-| [UML_LOGIC_CORE](UML_LOGIC_CORE.png) | `RoomAnalyzer`, `RoomRule`, `RuleCategory`, `CollisionDetector`, `RoomMetrics`, `RuleText` |
-| [UML_LOGIC_RULES_1](UML_LOGIC_RULES_1.png) | `CollisionRule`, `WalkwayRule`, `DoorClearanceRule`, `DeskLightingRule`, `BudgetRule` |
-| [UML_LOGIC_RULES_2](UML_LOGIC_RULES_2.png) | `AirPurifierRule`, `ShoeRackPlacementRule`, `BedDoorFengShuiRule`, `MirrorBedFengShuiRule` |
-| [UML_LOGIC_COMMAND_1](UML_LOGIC_COMMAND_1.png) | `Command`, `RoomCommand`, `CommandHistory`, `PlaceObjectCommand`, `DeleteObjectCommand`, `ClearRoomCommand` |
-| [UML_LOGIC_COMMAND_2](UML_LOGIC_COMMAND_2.png) | Move, rotate, resize, placement, rename and price commands |
-| [UML_VIEW_UI_1](UML_VIEW_UI_1.png) | `MainView`, `AppMenuBar`, `CanvasToolbar`, `InspectorPanel`, dialogs and `Controls` |
-| [UML_VIEW_UI_2](UML_VIEW_UI_2.png) | `RoomCanvasView`, `PalettePanel`, `StatusBar`, `ScoreIndicator`, `ViolationCell` |
-| [UML_VIEW_RENDER_1](UML_VIEW_RENDER_1.png), [2](UML_VIEW_RENDER_2.png), [3](UML_VIEW_RENDER_3.png) | `ObjectRenderer`, the per-type renderers, `RendererRegistry` and `RenderUtils` |
-| [UML_APP_CONTROLLER](UML_APP_CONTROLLER.png) | `Launcher`, `MainApplication`, `EditorSession` and the four controllers |
+| [UML_MODEL_CORE_1](UML/UML_MODEL_CORE_1.png) | `RoomObject`, `Furniture`, `RoomStructure` and the `Rotatable`, `Collidable`, `Priceable` interfaces |
+| [UML_MODEL_CORE_2](UML/UML_MODEL_CORE_2.png) | `Room`, `Rect`, `Door`, `Window` and `LightSource` |
+| [UML_MODEL_CORE_3](UML/UML_MODEL_CORE_3.png) | `AnalysisResult`, `RuleViolation`, `Severity`, `Direction` and `ObjectType` |
+| [UML_MODEL_FURNITURE_1](UML/UML_MODEL_FURNITURE_1.png) | `Bed`, `Desk`, `Wardrobe`, `Chair`, `Nightstand` |
+| [UML_MODEL_FURNITURE_2](UML/UML_MODEL_FURNITURE_2.png) | `Sofa`, `Bookshelf`, `TVStand`, `CoffeeTable`, `DiningTable`, `Plant` |
+| [UML_MODEL_FURNITURE_SPEC](UML/UML_MODEL_FURNITURE_SPEC.png) | `Mirror`, `VanityTable`, `Rug`, `FloorLamp`, `AirPurifier`, `ShoeRack` with `Reflective` and `LightSource` |
+| [UML_LOGIC_CORE](UML/UML_LOGIC_CORE.png) | `RoomAnalyzer`, `RoomRule`, `RuleCategory`, `CollisionDetector`, `RoomMetrics`, `RuleText` |
+| [UML_LOGIC_RULES_1](UML/UML_LOGIC_RULES_1.png) | `CollisionRule`, `WalkwayRule`, `DoorClearanceRule`, `DeskLightingRule`, `BudgetRule` |
+| [UML_LOGIC_RULES_2](UML/UML_LOGIC_RULES_2.png) | `AirPurifierRule`, `ShoeRackPlacementRule`, `BedDoorFengShuiRule`, `MirrorBedFengShuiRule` |
+| [UML_LOGIC_COMMAND_1](UML/UML_LOGIC_COMMAND_1.png) | `Command`, `RoomCommand`, `CommandHistory`, `PlaceObjectCommand`, `DeleteObjectCommand`, `ClearRoomCommand` |
+| [UML_LOGIC_COMMAND_2](UML/UML_LOGIC_COMMAND_2.png) | Move, rotate, resize, placement, rename and price commands |
+| [UML_VIEW_UI_1](UML/UML_VIEW_UI_1.png) | `MainView`, `AppMenuBar`, `CanvasToolbar`, `InspectorPanel`, dialogs and `Controls` |
+| [UML_VIEW_UI_2](UML/UML_VIEW_UI_2.png) | `RoomCanvasView`, `PalettePanel`, `StatusBar`, `ScoreIndicator`, `ViolationCell` |
+| [UML_VIEW_RENDER_1](UML/UML_VIEW_RENDER_1.png), [2](UML/UML_VIEW_RENDER_2.png), [3](UML/UML_VIEW_RENDER_3.png) | `ObjectRenderer`, the per-type renderers, `RendererRegistry` and `RenderUtils` |
+| [UML_APP_CONTROLLER](UML/UML_APP_CONTROLLER.png) | `Launcher`, `MainApplication`, `EditorSession` and the four controllers |
 
 ## Design Notes
 
