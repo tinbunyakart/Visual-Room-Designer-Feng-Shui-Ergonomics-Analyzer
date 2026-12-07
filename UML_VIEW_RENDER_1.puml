@@ -1,0 +1,77 @@
+@startuml
+interface view.render.ObjectRenderer {
+~ void render(GraphicsContext,T,double,double)
+}
+
+class view.render.DeskRenderer {
+- {static} Color WOOD
+- {static} Color OUTLINE
+- {static} Color MONITOR
+- {static} Color KEYBOARD
+- {static} Color FRONT
++ <<Create>> DeskRenderer()
++ void render(GraphicsContext,Desk,double,double)
+}
+
+
+class view.render.AirPurifierRenderer {
+- {static} Color BODY
+- {static} Color OUTLINE
+- {static} Color VENT
+- {static} Color GRILL
+- {static} Color STATUS
++ <<Create>> AirPurifierRenderer()
++ void render(GraphicsContext,AirPurifier,double,double)
+}
+
+
+class view.render.CoffeeTableRenderer {
+- {static} Color WOOD
+- {static} Color INSET
+- {static} Color OUTLINE
+- {static} Color MUG
++ <<Create>> CoffeeTableRenderer()
++ void render(GraphicsContext,CoffeeTable,double,double)
+}
+
+
+class view.render.BedRenderer {
+- {static} Color FRAME
+- {static} Color OUTLINE
+- {static} Color HEADBOARD
+- {static} Color PILLOW
+- {static} Color BLANKET
+- {static} Color BLANKET_FOLD
+- {static} double DOUBLE_BED_WIDTH
++ <<Create>> BedRenderer()
++ void render(GraphicsContext,Bed,double,double)
+}
+
+
+class view.render.BookshelfRenderer {
+- {static} Color BODY
+- {static} Color OUTLINE
+- {static} Color[] SPINES
++ <<Create>> BookshelfRenderer()
++ void render(GraphicsContext,Bookshelf,double,double)
+}
+
+
+class view.render.ChairRenderer {
+- {static} Color SEAT
+- {static} Color BACK
+- {static} Color OUTLINE
++ <<Create>> ChairRenderer()
++ void render(GraphicsContext,Chair,double,double)
+}
+
+
+
+
+view.render.ObjectRenderer <|.. view.render.DeskRenderer
+view.render.ObjectRenderer <|.. view.render.AirPurifierRenderer
+view.render.ObjectRenderer <|.. view.render.CoffeeTableRenderer
+view.render.ObjectRenderer <|.. view.render.BedRenderer
+view.render.ObjectRenderer <|.. view.render.BookshelfRenderer
+view.render.ObjectRenderer <|.. view.render.ChairRenderer
+@enduml

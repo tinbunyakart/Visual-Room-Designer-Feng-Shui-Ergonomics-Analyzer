@@ -1,0 +1,119 @@
+@startuml
+class model.AnalysisResult {
++ {static} int MIN_SCORE
++ {static} int MAX_SCORE
+- int score
+- List<RuleViolation> violations
+- double totalCost
+- double budget
+- boolean fengShuiEnabled
++ <<Create>> AnalysisResult(int,List<RuleViolation>,double,double,boolean)
++ int getScore()
++ List<RuleViolation> getViolations()
++ List<RuleViolation> getViolations(Severity)
++ long countBySeverity(Severity)
++ boolean hasErrors()
++ double getTotalCost()
++ double getBudget()
++ double getRemainingBudget()
++ boolean isFengShuiEnabled()
+}
+
+
+class model.RuleViolation {
+- String ruleName
+- Severity severity
+- String message
+- String recommendation
+- List<String> objectIds
++ <<Create>> RuleViolation(String,Severity,String,String,List<String>)
++ String getRuleName()
++ Severity getSeverity()
++ String getMessage()
++ String getRecommendation()
++ List<String> getObjectIds()
++ boolean involves(String)
++ String toString()
+- {static} String requireText(String,String)
+}
+
+
+enum model.Severity {
++  INFO
++  WARNING
++  ERROR
+- int penalty
+~ <<Create>> Severity(int)
++ int getPenalty()
+}
+
+
+enum model.Direction {
++  NORTH
++  EAST
++  SOUTH
++  WEST
+- {static} int COUNT
++ Direction rotateClockwise(int)
++ Direction opposite()
++ boolean isVertical()
++ Rect adjacentZone(Rect,double)
++ boolean isAhead(Rect,Rect)
+}
+
+
+enum model.ObjectType {
++  BED
++  NIGHTSTAND
++  WARDROBE
++  MIRROR
++  VANITY_TABLE
++  DESK
++  CHAIR
++  SOFA
++  COFFEE_TABLE
++  TV_STAND
++  DINING_TABLE
++  BOOKSHELF
++  PLANT
++  RUG
++  SHOE_RACK
++  FLOOR_LAMP
++  AIR_PURIFIER
++  DOOR
++  WINDOW
+- String displayName
+- Category category
+- double defaultWidth
+- double defaultHeight
+- Factory factory
+~ <<Create>> ObjectType(String,Category,double,double,Factory)
++ String getDisplayName()
++ Category getCategory()
++ double getDefaultWidth()
++ double getDefaultHeight()
++ boolean isStructure()
++ RoomObject create(double,double,int)
++ {static} List<ObjectType> inCategory(Category)
++ {static} Optional<ObjectType> fromName(String)
+- {static} String newId()
+}
+
+
+enum model.Category {
++  BEDROOM
++  LIVING_STUDY
++  STORAGE_DECOR
++  LIGHTING_APPLIANCES
++  STRUCTURE
+- String displayName
+~ <<Create>> Category(String)
++ String getDisplayName()
+}
+
+
+interface model.Factory {
+~ RoomObject create(double,double,int)
+}
+
+@enduml

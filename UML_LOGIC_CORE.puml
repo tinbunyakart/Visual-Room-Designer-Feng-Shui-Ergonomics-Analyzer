@@ -1,0 +1,72 @@
+@startuml
+class logic.CollisionDetector {
+- <<Create>> CollisionDetector()
++ {static} boolean mayOverlap(RoomObject,RoomObject)
++ {static} boolean isWithinRoom(Room,Rect)
++ {static} List<RoomObject> findCollisions(Room,RoomObject,Rect)
++ {static} boolean canPlace(Room,RoomObject,Rect)
++ {static} List<Collision> findAllCollisions(Room)
++ {static} List<RoomObject> findOutOfBounds(Room)
+}
+
+class logic.CollisionDetector$Collision {
+- RoomObject first
+- RoomObject second
++ <<Create>> Collision(RoomObject,RoomObject)
++ RoomObject second()
++ RoomObject first()
+}
+
+
+interface logic.RoomRule {
+~ String getName()
+~ RuleCategory getCategory()
+~ List<RuleViolation> evaluate(Room)
+}
+
+class logic.RoomAnalyzer {
+- List<RoomRule> rules
+- boolean fengShuiEnabled
++ <<Create>> RoomAnalyzer()
++ <<Create>> RoomAnalyzer(List<RoomRule>)
++ {static} List<RoomRule> createDefaultRules()
++ void addRule(RoomRule)
++ boolean removeRule(RoomRule)
++ List<RoomRule> getRules()
++ List<RoomRule> getActiveRules()
++ boolean isActive(RoomRule)
++ boolean isFengShuiEnabled()
++ void setFengShuiEnabled(boolean)
++ AnalysisResult analyze(Room)
++ {static} int calculateScore(List<RuleViolation>)
+}
+
+
+enum logic.RuleCategory {
++  GENERAL
++  ERGONOMICS
++  FENG_SHUI
+}
+
+class logic.RoomMetrics {
++ {static} double CM2_PER_M2
+- <<Create>> RoomMetrics()
++ {static} double floorArea(Room)
++ {static} double coveredArea(Room)
++ {static} double usableArea(Room)
++ {static} double usableRatio(Room)
++ {static} double unionArea(List<Rect>)
+}
+
+
+class logic.RuleText {
+- <<Create>> RuleText()
+~ {static} String label(RoomObject)
+~ {static} String cm(double)
+~ {static} String money(double)
+}
+
+
+
+logic.CollisionDetector +.. logic.CollisionDetector$Collision
+@enduml

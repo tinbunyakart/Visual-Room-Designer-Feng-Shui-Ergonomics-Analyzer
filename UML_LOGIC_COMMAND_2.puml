@@ -1,0 +1,92 @@
+@startuml
+class logic.MoveObjectCommand {
+- double newX
+- double newY
+- double oldX
+- double oldY
++ <<Create>> MoveObjectCommand(Room,String,double,double)
++ boolean execute()
++ void undo()
++ String getDescription()
+}
+
+
+class logic.ResizeObjectCommand {
+- double newWidth
+- double newHeight
+- double oldWidth
+- double oldHeight
++ <<Create>> ResizeObjectCommand(Room,String,double,double)
++ boolean execute()
++ void undo()
++ String getDescription()
+}
+
+
+class logic.SetPlacementCommand {
+- double newX
+- double newY
+- int newRotation
+- double oldX
+- double oldY
+- int oldRotation
++ <<Create>> SetPlacementCommand(Room,String,double,double,int)
++ boolean execute()
++ void undo()
++ String getDescription()
+}
+
+
+abstract class logic.RoomCommand {
+- Room room
+- String objectId
+# <<Create>> RoomCommand(Room,String)
+# Room getRoom()
++ String getObjectId()
+# String describe(String)
+# RoomObject findTarget()
+}
+
+
+class logic.RenameObjectCommand {
+- String newName
+- String oldName
++ <<Create>> RenameObjectCommand(Room,String,String)
++ boolean execute()
++ void undo()
++ String getDescription()
+}
+
+
+class logic.RotateObjectCommand {
+- int newRotation
+- double oldX
+- double oldY
+- int oldRotation
++ <<Create>> RotateObjectCommand(Room,String,int)
++ boolean execute()
++ void undo()
++ String getDescription()
+}
+
+
+class logic.SetPriceCommand {
+- double newPrice
+- double oldPrice
++ <<Create>> SetPriceCommand(Room,String,double)
++ boolean execute()
++ void undo()
++ String getDescription()
+}
+
+
+
+
+logic.RoomCommand <|-- logic.MoveObjectCommand
+logic.RoomCommand <|-- logic.ResizeObjectCommand
+logic.RoomCommand <|-- logic.SetPlacementCommand
+logic.Command <|.. logic.RoomCommand
+logic.RoomCommand <|-- logic.RenameObjectCommand
+logic.RoomCommand <|-- logic.RotateObjectCommand
+logic.RoomCommand <|-- logic.SetPriceCommand
+@enduml

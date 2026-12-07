@@ -1,0 +1,70 @@
+@startuml
+class logic.CollisionRule {
++ {static} String NAME
++ <<Create>> CollisionRule()
++ String getName()
++ RuleCategory getCategory()
++ List<RuleViolation> evaluate(Room)
+}
+
+
+class logic.DeskLightingRule {
++ {static} String NAME
++ <<Create>> DeskLightingRule()
++ String getName()
++ RuleCategory getCategory()
++ List<RuleViolation> evaluate(Room)
+- {static} void checkOrientation(Desk,Window,List<RuleViolation>)
+- {static} double centerDistance(Window,Desk)
+}
+
+
+interface logic.RoomRule {
+~ String getName()
+~ RuleCategory getCategory()
+~ List<RuleViolation> evaluate(Room)
+}
+
+class logic.DoorClearanceRule {
++ {static} String NAME
++ <<Create>> DoorClearanceRule()
++ String getName()
++ RuleCategory getCategory()
++ List<RuleViolation> evaluate(Room)
+}
+
+
+class logic.WalkwayRule {
++ {static} String NAME
++ {static} double DEFAULT_MIN_WALKWAY
+- double minWalkway
++ <<Create>> WalkwayRule()
++ <<Create>> WalkwayRule(double)
++ double getMinWalkway()
++ String getName()
++ RuleCategory getCategory()
++ List<RuleViolation> evaluate(Room)
+- void checkFrontAccess(Room,Furniture,List<Furniture>,List<RuleViolation>,Set<String>)
+- void checkGap(Furniture,Furniture,List<RuleViolation>,Set<String>)
+- {static} String pairKey(Furniture,Furniture)
+}
+
+
+class logic.BudgetRule {
++ {static} String NAME
++ {static} double NEAR_LIMIT_RATIO
++ <<Create>> BudgetRule()
++ String getName()
++ RuleCategory getCategory()
++ List<RuleViolation> evaluate(Room)
+}
+
+
+
+
+logic.RoomRule <|.. logic.CollisionRule
+logic.RoomRule <|.. logic.DeskLightingRule
+logic.RoomRule <|.. logic.DoorClearanceRule
+logic.RoomRule <|.. logic.WalkwayRule
+logic.RoomRule <|.. logic.BudgetRule
+@enduml

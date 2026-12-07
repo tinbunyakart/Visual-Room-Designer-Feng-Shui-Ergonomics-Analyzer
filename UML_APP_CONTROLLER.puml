@@ -1,0 +1,163 @@
+@startuml
+class controller.InspectorController {
+- InspectorPanel panel
+- EditorSession session
+- StatusBar statusBar
+- MainController main
+- boolean updating
++ <<Create>> InspectorController(InspectorPanel,EditorSession,StatusBar,MainController)
++ void install()
++ void refreshSelection()
++ void showAnalysis(AnalysisResult)
+- void onViolationSelected(RuleViolation)
+- void commitName()
+- void commitSize()
+- void commitPrice()
+- void commitBudget(Double)
++ void commitPendingEdits()
+}
+
+
+class app.MainApplication {
++ {static} String APP_TITLE
++ {static} String STYLESHEET_PATH
++ {static} double DEFAULT_ROOM_WIDTH
++ {static} double DEFAULT_ROOM_HEIGHT
++ {static} double DEFAULT_BUDGET
+- {static} double INITIAL_WIDTH
+- {static} double INITIAL_HEIGHT
+- {static} double MIN_WIDTH
+- {static} double MIN_HEIGHT
++ <<Create>> MainApplication()
++ {static} void main(String[])
++ void start(Stage)
+}
+
+
+class controller.MainController {
+- {static} String APP_NAME
+- Stage stage
+- MainView view
+- EditorSession session
+- Dialogs dialogs
+- RoomCanvasView canvasView
+- StatusBar statusBar
+- CanvasToolbar toolbar
+- FileController files
+- InspectorController inspector
+- CanvasController canvas
++ <<Create>> MainController(Stage,MainView,EditorSession,Dialogs)
++ void start()
++ void fitZoomLater()
+- void fitZoom()
+- void installMenus()
+- void installToolbar()
++ void placeNewObject(ObjectType,double,double)
++ void rotateSelected()
++ void deleteSelected()
++ void analyzeNow()
+- void undo()
+- void redo()
+- void clearRoom()
+- void newRoom()
+- void exit()
+- void refresh()
+- {static} Set<String> problemIds(Room)
+- void updateMenuState()
+- void updateTitle()
+}
+
+
+class app.Launcher {
+- <<Create>> Launcher()
++ {static} void main(String[])
+}
+
+class controller.FileController {
+- {static} FileChooser.ExtensionFilter JSON
+- {static} FileChooser.ExtensionFilter PNG
+- Stage stage
+- EditorSession session
+- RoomCanvasView canvasView
+- Dialogs dialogs
+- StatusBar statusBar
+- File lastDirectory
++ <<Create>> FileController(Stage,EditorSession,RoomCanvasView,Dialogs,StatusBar)
++ boolean confirmDiscardChanges()
++ void open()
++ boolean save()
++ boolean saveAs()
++ void exportPng()
+- boolean write(Path)
+- FileChooser chooser(String,FileChooser.ExtensionFilter)
+- void rememberDirectory(File)
+}
+
+
+class controller.CanvasController {
+- RoomCanvasView canvasView
+- CanvasToolbar toolbar
+- StatusBar statusBar
+- EditorSession session
+- MainController main
+- String dragId
+- double dragOffsetX
+- double dragOffsetY
++ <<Create>> CanvasController(RoomCanvasView,CanvasToolbar,StatusBar,EditorSession,MainController)
++ void install()
+- Room room()
+- void onMousePressed(MouseEvent)
+- void onMouseDragged(MouseEvent)
+- void onMouseReleased(MouseEvent)
+- void onMouseMoved(MouseEvent)
+- void onKeyPressed(KeyEvent)
+- void nudge(int,int,boolean)
+- void onScroll(ScrollEvent)
+- void onDragOver(DragEvent)
+- void onDragDropped(DragEvent)
+- {static} Rect footprint(RoomObject,double,double,int)
+}
+
+
+class controller.EditorSession {
+- ObjectProperty<Room> room
+- CommandHistory history
+- RoomAnalyzer analyzer
+- ObjectProperty<AnalysisResult> analysis
+- ObjectProperty<String> selectedId
+- ObjectProperty<Set<String>> highlightedIds
+- ObjectProperty<Path> currentFile
+- BooleanProperty dirty
+- IntegerProperty revision
++ <<Create>> EditorSession(Room)
++ Room getRoom()
++ ReadOnlyObjectProperty<Room> roomProperty()
++ CommandHistory getHistory()
++ boolean execute(Command)
++ boolean undo()
++ boolean redo()
++ void markChanged()
++ void replaceRoom(Room,Path)
++ void markSaved(Path)
++ AnalysisResult analyze()
++ AnalysisResult getAnalysis()
++ ReadOnlyObjectProperty<AnalysisResult> analysisProperty()
++ void setFengShuiEnabled(boolean)
++ boolean isFengShuiEnabled()
++ void select(String)
++ String getSelectedId()
++ ReadOnlyObjectProperty<String> selectedIdProperty()
++ Optional<RoomObject> getSelectedObject()
++ void setHighlightedIds(Set<String>)
++ ReadOnlyObjectProperty<Set<String>> highlightedIdsProperty()
++ Path getCurrentFile()
++ boolean isDirty()
++ ReadOnlyBooleanProperty dirtyProperty()
++ ReadOnlyIntegerProperty revisionProperty()
+}
+
+
+
+
+javafx.application.Application <|-- app.MainApplication
+@enduml

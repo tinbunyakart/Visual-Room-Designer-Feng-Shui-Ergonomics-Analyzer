@@ -1,0 +1,166 @@
+@startuml
+class view.ViolationCell {
+- Label badge
+- Label rule
+- Label message
+- Label recommendation
+- VBox content
++ <<Create>> ViolationCell()
+# void updateItem(RuleViolation,boolean)
+}
+
+
+class view.PalettePanel {
++ {static} String DRAG_PREFIX
+- {static} double ICON_WIDTH
+- {static} double ICON_HEIGHT
+- {static} double TILE_WIDTH
+- RendererRegistry renderers
+- Consumer<ObjectType> onTypeChosen
++ <<Create>> PalettePanel(RendererRegistry)
++ void setOnTypeChosen(Consumer<ObjectType>)
++ {static} Optional<ObjectType> parseDragPayload(String)
+- VBox createTile(ObjectType)
+- Canvas createIcon(ObjectType)
+}
+
+
+class view.RoomCanvasView {
++ {static} double BASE_SCALE
++ {static} double MIN_ZOOM
++ {static} double MAX_ZOOM
++ {static} double MARGIN
+- {static} double STRUCTURE_HIT_TOLERANCE
+- {static} double WALL_PX
+- {static} double MAJOR_GRID_CM
+- {static} Color BACKDROP
+- {static} Color FLOOR
+- {static} Color WALL
+- {static} Color GRID_MINOR
+- {static} Color GRID_MAJOR
+- {static} Color DIMENSION_TEXT
+- {static} Color ACCENT
+- {static} Color LAMP_RING
+- {static} Color LAMP_RING_FILL
+- {static} Color PURIFIER_RING
+- {static} Color PURIFIER_RING_FILL
+- {static} Color PROBLEM
+- {static} Color HIGHLIGHT
+- {static} Color ENERGY
+- {static} Color LABEL_BG
+- {static} Color LABEL_TEXT
+- Canvas canvas
+- RendererRegistry renderers
+- Room room
+- double zoom
+- boolean showGrid
+- boolean fengShuiOverlay
+- double gridSize
+- String selectedId
+- Set<String> highlightedIds
+- Set<String> problemIds
+- Preview preview
++ <<Create>> RoomCanvasView()
++ <<Create>> RoomCanvasView(RendererRegistry)
++ Canvas getCanvas()
++ RendererRegistry getRenderers()
++ void setRoom(Room)
++ Room getRoom()
++ void setZoom(double)
++ double getZoom()
++ double computeFitZoom(double,double)
++ void setShowGrid(boolean)
++ void setGridSize(double)
++ void setFengShuiOverlay(boolean)
++ void setSelectedId(String)
++ void setHighlightedIds(Set<String>)
++ void setProblemIds(Set<String>)
++ void setPreview(Preview)
++ Preview getPreview()
++ double getScale()
++ double toRoomX(double)
++ double toRoomY(double)
++ Optional<RoomObject> objectAt(double,double)
++ WritableImage snapshotForExport()
++ void redraw()
+- void resizeCanvas()
+- double px(double)
+- double py(double)
+- Rect toPixels(Rect)
+- boolean isPreviewing(RoomObject)
+- void drawGrid(GraphicsContext,double,double)
+- {static} boolean isMajor(double)
+- void drawDimensions(GraphicsContext,double,double)
+- {static} String formatCm(double)
+- void drawObject(GraphicsContext,RoomObject)
+- void drawObjectAt(GraphicsContext,RoomObject,Rect,int,double)
+- void drawLabel(GraphicsContext,String,double,double)
+- void drawWallOpening(GraphicsContext,RoomStructure)
+- void drawEnergyPaths(GraphicsContext)
+- void drawBedMarkers(GraphicsContext)
+- {static} double footDx(Direction)
+- {static} double footDy(Direction)
+- void drawProblem(GraphicsContext,Rect)
+- void drawHighlights(GraphicsContext)
+- void drawSelection(GraphicsContext)
+- void drawCoverageRing(GraphicsContext,RoomObject,Rect)
+- void drawPreview(GraphicsContext)
+- {static} boolean contains(Rect,double,double,double)
+}
+
+
+class view.RoomCanvasView$Preview {
+- String objectId
+- Rect bounds
+- int rotation
+- boolean invalid
++ <<Create>> Preview(String,Rect,int,boolean)
++ String objectId()
++ int rotation()
++ boolean invalid()
++ Rect bounds()
+}
+
+
+class view.ScoreIndicator {
++ {static} int GOOD_THRESHOLD
++ {static} int MEDIUM_THRESHOLD
+- {static} String[] LEVEL_CLASSES
+- Label value
+- ProgressBar bar
+- Label summary
++ <<Create>> ScoreIndicator()
++ void setResult(AnalysisResult)
++ {static} String levelClass(int)
+}
+
+
+class view.StatusBar {
+- Label message
+- Label coordinates
+- Label area
+- Label budget
++ <<Create>> StatusBar()
++ void setMessage(String,Kind)
++ void setCoordinates(double,double)
++ void clearCoordinates()
++ void setUsableArea(double,double)
++ void setBudget(double,double)
+}
+
+
+enum view.Kind {
++  INFO
++  SUCCESS
++  ERROR
+}
+
+
+
+javafx.scene.control.ListCell <|-- view.ViolationCell
+javafx.scene.layout.VBox <|-- view.PalettePanel
+javafx.scene.layout.Pane <|-- view.RoomCanvasView
+view.RoomCanvasView +.. view.RoomCanvasView$Preview
+javafx.scene.layout.VBox <|-- view.ScoreIndicator
+javafx.scene.layout.HBox <|-- view.StatusBar
+@enduml

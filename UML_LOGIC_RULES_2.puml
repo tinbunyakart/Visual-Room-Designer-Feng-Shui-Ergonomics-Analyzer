@@ -1,0 +1,56 @@
+@startuml
+class logic.MirrorBedFengShuiRule {
++ {static} String NAME
++ <<Create>> MirrorBedFengShuiRule()
++ String getName()
++ RuleCategory getCategory()
++ List<RuleViolation> evaluate(Room)
+}
+
+
+class logic.AirPurifierRule {
++ {static} String NAME
++ <<Create>> AirPurifierRule()
++ String getName()
++ RuleCategory getCategory()
++ List<RuleViolation> evaluate(Room)
+- {static} void checkWallClearance(Room,AirPurifier,List<RuleViolation>)
+- {static} void checkBlockingFurniture(Room,AirPurifier,List<RuleViolation>)
+- {static} void checkCoverage(Room,List<AirPurifier>,List<RuleViolation>)
+}
+
+
+interface logic.RoomRule {
+~ String getName()
+~ RuleCategory getCategory()
+~ List<RuleViolation> evaluate(Room)
+}
+
+class logic.BedDoorFengShuiRule {
++ {static} String NAME
++ {static} double HEADBOARD_WALL_TOLERANCE
++ <<Create>> BedDoorFengShuiRule()
++ String getName()
++ RuleCategory getCategory()
++ List<RuleViolation> evaluate(Room)
+}
+
+
+class logic.ShoeRackPlacementRule {
++ {static} String NAME
++ {static} double MIN_BED_DISTANCE
++ {static} double MAX_DOOR_DISTANCE
++ <<Create>> ShoeRackPlacementRule()
++ String getName()
++ RuleCategory getCategory()
++ List<RuleViolation> evaluate(Room)
+}
+
+
+
+
+logic.RoomRule <|.. logic.MirrorBedFengShuiRule
+logic.RoomRule <|.. logic.AirPurifierRule
+logic.RoomRule <|.. logic.BedDoorFengShuiRule
+logic.RoomRule <|.. logic.ShoeRackPlacementRule
+@enduml

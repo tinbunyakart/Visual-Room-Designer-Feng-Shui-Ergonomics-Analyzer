@@ -1,0 +1,84 @@
+@startuml
+interface view.render.ObjectRenderer {
+~ void render(GraphicsContext,T,double,double)
+}
+
+class view.render.PlantRenderer {
+- {static} Color POT
+- {static} Color POT_RIM
+- {static} Color SOIL
+- {static} Color LEAF
+- {static} Color LEAF_LIGHT
+- {static} int LEAF_COUNT
++ <<Create>> PlantRenderer()
++ void render(GraphicsContext,Plant,double,double)
+}
+
+
+class view.render.MirrorRenderer {
+- {static} Color STAND
+- {static} Color FRAME
+- {static} Color GLASS
+- {static} Color SHINE
+- {static} Color FRONT
++ <<Create>> MirrorRenderer()
++ void render(GraphicsContext,Mirror,double,double)
+}
+
+
+class view.render.DoorRenderer {
+- {static} Color THRESHOLD
+- {static} Color FRAME
+- {static} Color LEAF
+- {static} Color ARC
+- {static} Color SWEEP
++ <<Create>> DoorRenderer()
++ void render(GraphicsContext,Door,double,double)
+}
+
+
+class view.render.DiningTableRenderer {
+- {static} Color WOOD
+- {static} Color OUTLINE
+- {static} Color RUNNER
+- {static} Color PLATE
+- {static} Color FRONT
++ <<Create>> DiningTableRenderer()
++ void render(GraphicsContext,DiningTable,double,double)
+- {static} void drawPlates(GraphicsContext,int,double,double,double)
+}
+
+
+class view.render.NightstandRenderer {
+- {static} Color WOOD
+- {static} Color OUTLINE
+- {static} Color LAMP_SHADE
+- {static} Color LAMP_GLOW
+- {static} Color HANDLE
++ <<Create>> NightstandRenderer()
++ void render(GraphicsContext,Nightstand,double,double)
+}
+
+
+class view.render.FloorLampRenderer {
+- {static} Color GLOW_CORE
+- {static} Color GLOW_EDGE
+- {static} Color BASE
+- {static} Color SHADE
+- {static} Color SHADE_RIM
+- {static} Color BULB
+- {static} double GLOW_FACTOR
++ <<Create>> FloorLampRenderer()
++ void render(GraphicsContext,FloorLamp,double,double)
+}
+
+
+
+
+view.render.ObjectRenderer <|.. view.render.PlantRenderer
+view.render.ObjectRenderer <|.. view.render.MirrorRenderer
+view.render.ObjectRenderer <|.. view.render.DoorRenderer
+view.render.ObjectRenderer <|.. view.render.DiningTableRenderer
+view.render.ObjectRenderer <|.. view.render.NightstandRenderer
+view.render.ObjectRenderer <|.. view.render.FloorLampRenderer
+@enduml

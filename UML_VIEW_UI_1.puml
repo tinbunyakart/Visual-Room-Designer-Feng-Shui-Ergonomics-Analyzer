@@ -1,0 +1,155 @@
+@startuml
+class view.AppMenuBar {
+- MenuItem newRoom
+- MenuItem open
+- MenuItem save
+- MenuItem saveAs
+- MenuItem exportPng
+- MenuItem exit
+- MenuItem undo
+- MenuItem redo
+- MenuItem rotate
+- MenuItem delete
+- MenuItem clearRoom
+- CheckMenuItem showGrid
+- CheckMenuItem fengShuiOverlay
+- MenuItem resetZoom
+- MenuItem controls
+- MenuItem about
++ <<Create>> AppMenuBar()
+- {static} MenuItem item(String,String)
++ MenuItem getNewRoom()
++ MenuItem getOpen()
++ MenuItem getSave()
++ MenuItem getSaveAs()
++ MenuItem getExportPng()
++ MenuItem getExit()
++ MenuItem getUndo()
++ MenuItem getRedo()
++ MenuItem getRotateItem()
++ MenuItem getDelete()
++ MenuItem getClearRoom()
++ CheckMenuItem getShowGrid()
++ CheckMenuItem getFengShuiOverlay()
++ MenuItem getResetZoom()
++ MenuItem getControls()
++ MenuItem getAbout()
+}
+
+
+class view.Controls {
+- <<Create>> Controls()
++ {static} Spinner<Double> numberSpinner(double,double,double,double)
++ {static} void commitText(Spinner<Double>)
+}
+
+class view.NewRoomDialog {
++ {static} double MIN_SIDE
++ {static} double MAX_SIDE
+- Spinner<Double> width
+- Spinner<Double> height
+- Spinner<Double> budget
++ <<Create>> NewRoomDialog(double,double,double)
+}
+
+
+class view.MainView {
+- AppMenuBar menuBar
+- RoomCanvasView canvasView
+- CanvasToolbar toolbar
+- PalettePanel palette
+- InspectorPanel inspector
+- StatusBar statusBar
+- ScrollPane canvasScroll
++ <<Create>> MainView()
+- {static} ScrollPane sideScroll(javafx.scene.Node)
++ AppMenuBar getAppMenuBar()
++ RoomCanvasView getCanvasView()
++ ScrollPane getCanvasScroll()
++ CanvasToolbar getToolbar()
++ PalettePanel getPalette()
++ InspectorPanel getInspector()
++ StatusBar getStatusBar()
+}
+
+
+class view.CanvasToolbar {
+- CheckBox snapToGrid
+- ChoiceBox<Integer> gridSize
+- CheckBox fengShuiMode
+- Slider zoomSlider
+- Label zoomLabel
+- Button fitButton
++ <<Create>> CanvasToolbar()
++ boolean isSnapEnabled()
++ double getGridSize()
++ CheckBox getSnapToGrid()
++ ChoiceBox<Integer> getGridSizeChoice()
++ CheckBox getFengShuiMode()
++ Slider getZoomSlider()
++ Label getZoomLabel()
++ Button getFitButton()
+}
+
+
+class view.Dialogs {
+- Window owner
+- String stylesheet
++ <<Create>> Dialogs(Window,String)
++ Dialog<T> style(Dialog<T>)
++ void info(String,String,String)
++ void error(String,String,String)
++ boolean confirm(String,String,String)
++ void showControls()
++ void showAbout()
+- void show(Alert.AlertType,String,String,String)
+- Alert alert(Alert.AlertType,String,String,String)
+}
+
+
+class view.InspectorPanel {
+- Label objectType
+- Label noSelection
+- TextField nameField
+- Spinner<Double> widthSpinner
+- Spinner<Double> heightSpinner
+- Spinner<Double> priceSpinner
+- Label rotationLabel
+- Button rotateButton
+- Button deleteButton
+- GridPane objectForm
+- HBox objectActions
+- Label roomSize
+- Spinner<Double> budgetSpinner
+- Label totalCost
+- Button analyzeButton
+- ScoreIndicator scoreIndicator
+- ListView<RuleViolation> violationList
++ <<Create>> InspectorPanel()
++ void showObject(RoomObject)
+- {static} VBox card(String,Node)
+- {static} void configureForm(GridPane)
+- {static} void addRow(GridPane,int,String,Node)
++ TextField getNameField()
++ Spinner<Double> getWidthSpinner()
++ Spinner<Double> getHeightSpinner()
++ Spinner<Double> getPriceSpinner()
++ Button getRotateButton()
++ Button getDeleteButton()
++ Label getRoomSizeLabel()
++ Spinner<Double> getBudgetSpinner()
++ Label getTotalCostLabel()
++ Button getAnalyzeButton()
++ ScoreIndicator getScoreIndicator()
++ ListView<RuleViolation> getViolationList()
+}
+
+
+
+
+javafx.scene.control.MenuBar <|-- view.AppMenuBar
+javafx.scene.control.Dialog <|-- view.NewRoomDialog
+javafx.scene.layout.BorderPane <|-- view.MainView
+javafx.scene.layout.HBox <|-- view.CanvasToolbar
+javafx.scene.layout.VBox <|-- view.InspectorPanel
+@enduml

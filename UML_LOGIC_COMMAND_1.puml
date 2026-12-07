@@ -1,0 +1,74 @@
+@startuml
+interface logic.Command {
+~ boolean execute()
+~ void undo()
+~ String getDescription()
+}
+
+class logic.PlaceObjectCommand {
+- RoomObject object
++ <<Create>> PlaceObjectCommand(Room,RoomObject)
++ boolean execute()
++ void undo()
++ String getDescription()
+}
+
+
+class logic.ClearRoomCommand {
+- Room room
+- List<RoomObject> removed
++ <<Create>> ClearRoomCommand(Room)
++ boolean execute()
++ void undo()
++ String getDescription()
+}
+
+
+abstract class logic.RoomCommand {
+- Room room
+- String objectId
+# <<Create>> RoomCommand(Room,String)
+# Room getRoom()
++ String getObjectId()
+# String describe(String)
+# RoomObject findTarget()
+}
+
+
+class logic.CommandHistory {
++ {static} int DEFAULT_MAX_SIZE
+- Deque<Command> undoStack
+- Deque<Command> redoStack
+- int maxSize
++ <<Create>> CommandHistory()
++ <<Create>> CommandHistory(int)
++ boolean execute(Command)
++ boolean undo()
++ boolean redo()
++ boolean canUndo()
++ boolean canRedo()
++ Optional<String> getUndoDescription()
++ Optional<String> getRedoDescription()
++ int getMaxSize()
++ int getUndoCount()
++ void clear()
+}
+
+
+class logic.DeleteObjectCommand {
+- RoomObject removed
+- int removedIndex
++ <<Create>> DeleteObjectCommand(Room,String)
++ boolean execute()
++ void undo()
++ String getDescription()
+}
+
+
+
+
+logic.RoomCommand <|-- logic.PlaceObjectCommand
+logic.Command <|.. logic.ClearRoomCommand
+logic.Command <|.. logic.RoomCommand
+logic.RoomCommand <|-- logic.DeleteObjectCommand
+@enduml

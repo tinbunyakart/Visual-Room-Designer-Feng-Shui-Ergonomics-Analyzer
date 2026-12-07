@@ -1,0 +1,103 @@
+@startuml
+abstract class model.Furniture {
+- double price
+# <<Create>> Furniture(String,String,double,double,double,double,int,double)
+# <<Create>> Furniture(String,double,double,double,double,double)
++ double getPrice()
++ void setPrice(double)
++ Rect getBoundsAfterRotation(int)
++ double getRequiredFrontClearance()
++ boolean isEasilyMovable()
++ boolean isFloorCovering()
++ boolean canTuckChairUnder()
+- {static} double requireValidPrice(double)
+}
+
+
+class model.Bed {
++ {static} String TYPE_NAME
++ {static} double DEFAULT_WIDTH
++ {static} double DEFAULT_HEIGHT
++ {static} double DEFAULT_PRICE
++ <<Create>> Bed(String,String,double,double,double,double,int,double)
++ <<Create>> Bed(double,double)
++ String getTypeName()
++ Direction getFootDirection()
++ Direction getHeadboardDirection()
+}
+
+
+class model.Wardrobe {
++ {static} String TYPE_NAME
++ {static} double DEFAULT_WIDTH
++ {static} double DEFAULT_HEIGHT
++ {static} double DEFAULT_PRICE
++ {static} double DEFAULT_DOOR_CLEARANCE
+- double doorClearance
++ <<Create>> Wardrobe(String,String,double,double,double,double,int,double,double)
++ <<Create>> Wardrobe(double,double)
++ String getTypeName()
++ double getDoorClearance()
++ double getRequiredFrontClearance()
+- {static} double requirePositiveClearance(double)
+}
+
+
+class model.Chair {
++ {static} String TYPE_NAME
++ {static} double DEFAULT_WIDTH
++ {static} double DEFAULT_HEIGHT
++ {static} double DEFAULT_PRICE
++ <<Create>> Chair(String,String,double,double,double,double,int,double)
++ <<Create>> Chair(double,double)
++ String getTypeName()
++ boolean canOverlap(RoomObject)
++ boolean isEasilyMovable()
+}
+
+
+class model.Desk {
++ {static} String TYPE_NAME
++ {static} double DEFAULT_WIDTH
++ {static} double DEFAULT_HEIGHT
++ {static} double DEFAULT_PRICE
++ {static} double SEATING_CLEARANCE
++ <<Create>> Desk(String,String,double,double,double,double,int,double)
++ <<Create>> Desk(double,double)
++ String getTypeName()
++ boolean requiresNaturalLight()
++ Direction getUserViewDirection()
++ boolean canTuckChairUnder()
++ double getRequiredFrontClearance()
+}
+
+
+class model.Nightstand {
++ {static} String TYPE_NAME
++ {static} double DEFAULT_WIDTH
++ {static} double DEFAULT_HEIGHT
++ {static} double DEFAULT_PRICE
++ {static} int DEFAULT_DRAWER_COUNT
++ {static} double DRAWER_CLEARANCE
+- int drawerCount
++ <<Create>> Nightstand(String,String,double,double,double,double,int,double,int)
++ <<Create>> Nightstand(double,double)
++ String getTypeName()
++ int getDrawerCount()
++ Direction getDrawerDirection()
++ double getRequiredFrontClearance()
+}
+
+
+
+
+model.Rotatable <|.. model.Furniture
+model.Collidable <|.. model.Furniture
+model.Priceable <|.. model.Furniture
+model.RoomObject <|-- model.Furniture
+model.Furniture <|-- model.Bed
+model.Furniture <|-- model.Wardrobe
+model.Furniture <|-- model.Chair
+model.Furniture <|-- model.Desk
+model.Furniture <|-- model.Nightstand
+@enduml

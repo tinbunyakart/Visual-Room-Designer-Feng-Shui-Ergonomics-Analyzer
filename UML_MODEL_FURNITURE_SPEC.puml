@@ -1,0 +1,136 @@
+@startuml
+interface model.Reflective {
+~ Direction getReflectionDirection()
+~ Rect getBounds()
+~ boolean reflects(Rect)
+}
+
+abstract class model.Furniture {
+- double price
+# <<Create>> Furniture(String,String,double,double,double,double,int,double)
+# <<Create>> Furniture(String,double,double,double,double,double)
++ double getPrice()
++ void setPrice(double)
++ Rect getBoundsAfterRotation(int)
++ double getRequiredFrontClearance()
++ boolean isEasilyMovable()
++ boolean isFloorCovering()
++ boolean canTuckChairUnder()
+- {static} double requireValidPrice(double)
+}
+
+
+class model.AirPurifier {
++ {static} String TYPE_NAME
++ {static} double DEFAULT_WIDTH
++ {static} double DEFAULT_HEIGHT
++ {static} double DEFAULT_PRICE
++ {static} double DEFAULT_COVERAGE_RADIUS
++ {static} double MIN_INTAKE_CLEARANCE
+- double coverageRadiusCm
++ <<Create>> AirPurifier(String,String,double,double,double,double,int,double,double)
++ <<Create>> AirPurifier(double,double)
++ String getTypeName()
++ double getCoverageRadiusCm()
++ double getCoverageArea()
++ Rect getIntakeZone()
+}
+
+
+class model.Mirror {
++ {static} String TYPE_NAME
++ {static} double DEFAULT_WIDTH
++ {static} double DEFAULT_HEIGHT
++ {static} double DEFAULT_PRICE
++ <<Create>> Mirror(String,String,double,double,double,double,int,double)
++ <<Create>> Mirror(double,double)
++ String getTypeName()
++ Direction getReflectionDirection()
+}
+
+
+class model.VanityTable {
++ {static} String TYPE_NAME
++ {static} double DEFAULT_WIDTH
++ {static} double DEFAULT_HEIGHT
++ {static} double DEFAULT_PRICE
++ {static} double SEATING_CLEARANCE
++ <<Create>> VanityTable(String,String,double,double,double,double,int,double)
++ <<Create>> VanityTable(double,double)
++ String getTypeName()
++ Direction getReflectionDirection()
++ Direction getSeatingDirection()
++ boolean canTuckChairUnder()
++ double getRequiredFrontClearance()
+}
+
+
+class model.Rug {
++ {static} String TYPE_NAME
++ {static} double DEFAULT_WIDTH
++ {static} double DEFAULT_HEIGHT
++ {static} double DEFAULT_PRICE
++ <<Create>> Rug(String,String,double,double,double,double,int,double)
++ <<Create>> Rug(double,double)
++ String getTypeName()
++ boolean canOverlap(RoomObject)
++ boolean isFloorCovering()
+}
+
+
+class model.FloorLamp {
++ {static} String TYPE_NAME
++ {static} double DEFAULT_WIDTH
++ {static} double DEFAULT_HEIGHT
++ {static} double DEFAULT_PRICE
++ {static} double DEFAULT_LIGHT_RADIUS
+- double lightRadiusCm
++ <<Create>> FloorLamp(String,String,double,double,double,double,int,double,double)
++ <<Create>> FloorLamp(double,double)
++ String getTypeName()
++ double getLightRadiusCm()
++ boolean illuminates(Rect)
++ boolean isNaturalLight()
++ boolean isEasilyMovable()
+- {static} double requirePositiveRadius(double)
+}
+
+
+interface model.LightSource {
+~ boolean illuminates(Rect)
+~ boolean isNaturalLight()
+}
+
+class model.ShoeRack {
++ {static} String TYPE_NAME
++ {static} double DEFAULT_WIDTH
++ {static} double DEFAULT_HEIGHT
++ {static} double DEFAULT_PRICE
++ {static} int DEFAULT_TIER_COUNT
++ {static} double ACCESS_CLEARANCE
+- int tierCount
++ <<Create>> ShoeRack(String,String,double,double,double,double,int,double,int)
++ <<Create>> ShoeRack(double,double)
++ String getTypeName()
++ int getTierCount()
++ Direction getAccessDirection()
++ double getRequiredFrontClearance()
+}
+
+
+
+
+model.Rotatable <|.. model.Furniture
+model.Collidable <|.. model.Furniture
+model.Priceable <|.. model.Furniture
+model.RoomObject <|-- model.Furniture
+model.Furniture <|-- model.AirPurifier
+model.Reflective <|.. model.Mirror
+model.Furniture <|-- model.Mirror
+model.Reflective <|.. model.VanityTable
+model.Furniture <|-- model.VanityTable
+model.Furniture <|-- model.Rug
+model.LightSource <|.. model.FloorLamp
+model.Furniture <|-- model.FloorLamp
+model.Furniture <|-- model.ShoeRack
+@enduml

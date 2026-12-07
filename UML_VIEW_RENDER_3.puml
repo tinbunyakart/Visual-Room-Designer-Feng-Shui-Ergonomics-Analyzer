@@ -1,0 +1,109 @@
+@startuml
+interface view.render.ObjectRenderer {
+~ void render(GraphicsContext,T,double,double)
+}
+
+class view.render.RenderUtils {
+- <<Create>> RenderUtils()
+~ {static} void roundedBox(GraphicsContext,double,double,double,double,double,Color,Color)
+~ {static} void line(GraphicsContext,double,double,double,double,double,Color)
+~ {static} void frontChevron(GraphicsContext,double,double,double,Color)
+}
+
+class view.render.TVStandRenderer {
+- {static} Color CONSOLE
+- {static} Color OUTLINE
+- {static} Color SCREEN
+- {static} Color SCREEN_EDGE
+- {static} Color FRONT
++ <<Create>> TVStandRenderer()
++ void render(GraphicsContext,TVStand,double,double)
+}
+
+
+class view.render.VanityTableRenderer {
+- {static} Color TOP
+- {static} Color OUTLINE
+- {static} Color GLASS
+- {static} Color GLASS_FRAME
+- {static} Color SHINE
+- {static} Color TRAY
+- {static} Color BOTTLE
+- {static} Color STOOL
+- {static} Color FRONT
++ <<Create>> VanityTableRenderer()
++ void render(GraphicsContext,VanityTable,double,double)
+}
+
+
+class view.render.RugRenderer {
+- {static} Color FIELD
+- {static} Color BORDER
+- {static} Color PATTERN
+- {static} Color FRINGE
++ <<Create>> RugRenderer()
++ void render(GraphicsContext,Rug,double,double)
+}
+
+
+class view.render.RendererRegistry {
+- {static} ObjectRenderer<RoomObject> FALLBACK
+- Map<Class<?>,ObjectRenderer<?>> renderers
++ <<Create>> RendererRegistry()
++ {static} RendererRegistry createDefault()
++ void register(Class<T>,ObjectRenderer<? super T>)
++ void render(GraphicsContext,RoomObject,double,double)
+}
+
+
+class view.render.WindowRenderer {
+- {static} Color GLASS
+- {static} Color FRAME
+- {static} Color SILL
++ <<Create>> WindowRenderer()
++ void render(GraphicsContext,Window,double,double)
+}
+
+
+class view.render.ShoeRackRenderer {
+- {static} Color FRAME
+- {static} Color OUTLINE
+- {static} Color SLAT
+- {static} Color FRONT_EDGE
+- {static} Color[] SHOES
+- {static} Color FRONT
++ <<Create>> ShoeRackRenderer()
++ void render(GraphicsContext,ShoeRack,double,double)
+}
+
+
+class view.render.SofaRenderer {
+- {static} Color BASE
+- {static} Color BACK
+- {static} Color CUSHION
+- {static} Color OUTLINE
++ <<Create>> SofaRenderer()
++ void render(GraphicsContext,Sofa,double,double)
+}
+
+
+class view.render.WardrobeRenderer {
+- {static} Color BODY
+- {static} Color OUTLINE
+- {static} Color HANDLE
+- {static} Color SWING
++ <<Create>> WardrobeRenderer()
++ void render(GraphicsContext,Wardrobe,double,double)
+}
+
+
+
+
+view.render.ObjectRenderer <|.. view.render.TVStandRenderer
+view.render.ObjectRenderer <|.. view.render.VanityTableRenderer
+view.render.ObjectRenderer <|.. view.render.RugRenderer
+view.render.ObjectRenderer <|.. view.render.WindowRenderer
+view.render.ObjectRenderer <|.. view.render.ShoeRackRenderer
+view.render.ObjectRenderer <|.. view.render.SofaRenderer
+view.render.ObjectRenderer <|.. view.render.WardrobeRenderer
+@enduml

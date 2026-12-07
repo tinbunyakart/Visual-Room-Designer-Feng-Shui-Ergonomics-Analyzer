@@ -1,0 +1,109 @@
+@startuml
+abstract class model.RoomStructure {
++ {static} double DEFAULT_THICKNESS
++ {static} double WALL_TOLERANCE
+# <<Create>> RoomStructure(String,String,double,double,double,double,int)
+# <<Create>> RoomStructure(String,double,double,double,double)
++ Rect getBoundsAfterRotation(int)
++ Direction getWallSide()
++ boolean isMountedOnWall(Room)
+}
+
+
+class model.Rect {
+- double x
+- double y
+- double width
+- double height
++ {static} double EPSILON
++ <<Create>> Rect(double,double,double,double)
++ double right()
++ double bottom()
++ double centerX()
++ double centerY()
++ boolean intersects(Rect)
++ boolean contains(Rect)
++ boolean overlapsHorizontally(Rect)
++ boolean overlapsVertically(Rect)
++ double horizontalGap(Rect)
++ double verticalGap(Rect)
++ double distanceTo(Rect)
++ double height()
++ double width()
++ double x()
++ double y()
+}
+
+
+class model.Window {
++ {static} String TYPE_NAME
++ {static} double DEFAULT_WIDTH
++ {static} double LIGHT_DEPTH
++ {static} double LIGHT_SPREAD
++ <<Create>> Window(String,String,double,double,double,double,int)
++ <<Create>> Window(double,double)
++ String getTypeName()
++ boolean canOverlap(RoomObject)
++ Rect getLightZone()
++ boolean illuminates(Rect)
++ boolean isNaturalLight()
+}
+
+
+class model.Room {
+- double width
+- double height
+- double budget
+- List<RoomObject> objects
++ <<Create>> Room(double,double,double)
++ double getWidth()
++ double getHeight()
++ double getBudget()
++ void setBudget(double)
++ Rect getBounds()
++ boolean isInside(Rect)
++ double distanceToWall(Rect,Direction)
++ List<RoomObject> getObjects()
++ List<T> getObjectsOfType(Class<T>)
++ List<Furniture> getFurniture()
++ int getObjectCount()
++ Optional<RoomObject> findById(String)
++ int indexOf(String)
++ double getTotalCost()
++ boolean addObject(RoomObject)
++ boolean insertObject(int,RoomObject)
++ boolean removeObject(String)
++ boolean moveObject(String,double,double)
++ boolean rotateObject(String,int)
++ boolean rotateObjectClockwise(String)
++ boolean setObjectPlacement(String,double,double,int)
++ boolean resizeObject(String,double,double)
+}
+
+
+interface model.LightSource {
+~ boolean illuminates(Rect)
+~ boolean isNaturalLight()
+}
+
+class model.Door {
++ {static} String TYPE_NAME
++ {static} double DEFAULT_WIDTH
+- boolean inwardOpening
++ <<Create>> Door(String,String,double,double,double,double,int,boolean)
++ <<Create>> Door(double,double)
++ String getTypeName()
++ boolean isInwardOpening()
++ Optional<Rect> getSwingArea()
+}
+
+
+
+
+model.Rotatable <|.. model.RoomStructure
+model.Collidable <|.. model.RoomStructure
+model.RoomObject <|-- model.RoomStructure
+model.LightSource <|.. model.Window
+model.RoomStructure <|-- model.Window
+model.RoomStructure <|-- model.Door
+@enduml

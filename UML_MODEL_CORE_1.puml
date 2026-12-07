@@ -1,0 +1,92 @@
+@startuml
+abstract class model.Furniture {
+- double price
+# <<Create>> Furniture(String,String,double,double,double,double,int,double)
+# <<Create>> Furniture(String,double,double,double,double,double)
++ double getPrice()
++ void setPrice(double)
++ Rect getBoundsAfterRotation(int)
++ double getRequiredFrontClearance()
++ boolean isEasilyMovable()
++ boolean isFloorCovering()
++ boolean canTuckChairUnder()
+- {static} double requireValidPrice(double)
+}
+
+
+abstract class model.RoomStructure {
++ {static} double DEFAULT_THICKNESS
++ {static} double WALL_TOLERANCE
+# <<Create>> RoomStructure(String,String,double,double,double,double,int)
+# <<Create>> RoomStructure(String,double,double,double,double)
++ Rect getBoundsAfterRotation(int)
++ Direction getWallSide()
++ boolean isMountedOnWall(Room)
+}
+
+
+interface model.Collidable {
+~ Rect getBounds()
+~ boolean collidesWith(Collidable)
+}
+
+abstract class model.RoomObject {
+- String id
+- String name
+- double x
+- double y
+- double width
+- double height
+- int rotation
+# <<Create>> RoomObject(String,String,double,double,double,double,int)
+# <<Create>> RoomObject(String,double,double,double,double)
++ {abstract}String getTypeName()
++ boolean canOverlap(RoomObject)
++ String getId()
++ String getName()
++ void setName(String)
++ double getX()
++ double getY()
++ double getWidth()
++ double getHeight()
++ int getRotation()
++ Direction getFacing()
++ Rect getBounds()
+# Rect computeRotatedBounds(int)
+~ Rect boundsForPlacement(double,double,int)
+~ Rect boundsForSize(double,double)
+~ void applyPlacement(double,double,int)
+~ void applySize(double,double)
++ String toString()
+- {static} Rect boundsAt(double,double,int,double,double)
+- {static} boolean isQuarterOrThreeQuarter(int)
+- {static} String requireText(String,String)
+- {static} double requireFinite(double,String)
+- {static} double requirePositive(double,String)
+}
+
+
+interface model.Rotatable {
+~ {static} int QUARTER_TURN
+~ {static} int FULL_TURN
+~ int getRotation()
+~ Direction getFacing()
+~ Rect getBoundsAfterRotation(int)
+~ {static} int normalizeRotation(int)
+}
+
+
+interface model.Priceable {
+~ double getPrice()
+}
+
+
+
+model.Rotatable <|.. model.Furniture
+model.Collidable <|.. model.Furniture
+model.Priceable <|.. model.Furniture
+model.RoomObject <|-- model.Furniture
+model.Rotatable <|.. model.RoomStructure
+model.Collidable <|.. model.RoomStructure
+model.RoomObject <|-- model.RoomStructure
+@enduml

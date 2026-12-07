@@ -1,0 +1,115 @@
+@startuml
+class model.CoffeeTable {
++ {static} String TYPE_NAME
++ {static} double DEFAULT_WIDTH
++ {static} double DEFAULT_HEIGHT
++ {static} double DEFAULT_PRICE
+- boolean rounded
++ <<Create>> CoffeeTable(String,String,double,double,double,double,int,double,boolean)
++ <<Create>> CoffeeTable(double,double)
++ String getTypeName()
++ boolean isRounded()
+}
+
+
+class model.DiningTable {
++ {static} String TYPE_NAME
++ {static} double DEFAULT_WIDTH
++ {static} double DEFAULT_HEIGHT
++ {static} double DEFAULT_PRICE
++ {static} int DEFAULT_SEAT_COUNT
++ {static} double SEATING_CLEARANCE
+- int seatCount
++ <<Create>> DiningTable(String,String,double,double,double,double,int,double,int)
++ <<Create>> DiningTable(double,double)
++ String getTypeName()
++ int getSeatCount()
++ boolean canTuckChairUnder()
++ double getRequiredFrontClearance()
+}
+
+
+abstract class model.Furniture {
+- double price
+# <<Create>> Furniture(String,String,double,double,double,double,int,double)
+# <<Create>> Furniture(String,double,double,double,double,double)
++ double getPrice()
++ void setPrice(double)
++ Rect getBoundsAfterRotation(int)
++ double getRequiredFrontClearance()
++ boolean isEasilyMovable()
++ boolean isFloorCovering()
++ boolean canTuckChairUnder()
+- {static} double requireValidPrice(double)
+}
+
+
+class model.Bookshelf {
++ {static} String TYPE_NAME
++ {static} double DEFAULT_WIDTH
++ {static} double DEFAULT_HEIGHT
++ {static} double DEFAULT_PRICE
++ {static} int DEFAULT_SHELF_COUNT
++ {static} double ACCESS_CLEARANCE
+- int shelfCount
++ <<Create>> Bookshelf(String,String,double,double,double,double,int,double,int)
++ <<Create>> Bookshelf(double,double)
++ String getTypeName()
++ int getShelfCount()
++ double getRequiredFrontClearance()
+}
+
+
+class model.Sofa {
++ {static} String TYPE_NAME
++ {static} double DEFAULT_WIDTH
++ {static} double DEFAULT_HEIGHT
++ {static} double DEFAULT_PRICE
++ {static} int DEFAULT_SEAT_COUNT
++ {static} double LEG_ROOM
+- int seatCount
++ <<Create>> Sofa(String,String,double,double,double,double,int,double,int)
++ <<Create>> Sofa(double,double)
++ String getTypeName()
++ int getSeatCount()
++ double getRequiredFrontClearance()
+}
+
+
+class model.Plant {
++ {static} String TYPE_NAME
++ {static} double DEFAULT_WIDTH
++ {static} double DEFAULT_HEIGHT
++ {static} double DEFAULT_PRICE
++ <<Create>> Plant(String,String,double,double,double,double,int,double)
++ <<Create>> Plant(double,double)
++ String getTypeName()
++ double getPotDiameter()
+}
+
+
+class model.TVStand {
++ {static} String TYPE_NAME
++ {static} double DEFAULT_WIDTH
++ {static} double DEFAULT_HEIGHT
++ {static} double DEFAULT_PRICE
++ <<Create>> TVStand(String,String,double,double,double,double,int,double)
++ <<Create>> TVStand(double,double)
++ String getTypeName()
++ Direction getScreenDirection()
+}
+
+
+
+
+model.Furniture <|-- model.CoffeeTable
+model.Furniture <|-- model.DiningTable
+model.Rotatable <|.. model.Furniture
+model.Collidable <|.. model.Furniture
+model.Priceable <|.. model.Furniture
+model.RoomObject <|-- model.Furniture
+model.Furniture <|-- model.Bookshelf
+model.Furniture <|-- model.Sofa
+model.Furniture <|-- model.Plant
+model.Furniture <|-- model.TVStand
+@enduml
