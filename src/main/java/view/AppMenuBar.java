@@ -57,82 +57,146 @@ public class AppMenuBar extends MenuBar {
         return item;
     }
 
-    /** @return File &gt; New Room */
+    /**
+     * Returns the File &gt; New Room menu item.
+     *
+     * @return the File &gt; New Room menu item
+     */
     public MenuItem getNewRoom() {
         return newRoom;
     }
 
-    /** @return File &gt; Open JSON */
+    /**
+     * Returns the File &gt; Open JSON menu item.
+     *
+     * @return the File &gt; Open JSON menu item
+     */
     public MenuItem getOpen() {
         return open;
     }
 
-    /** @return File &gt; Save JSON */
+    /**
+     * Returns the File &gt; Save JSON menu item.
+     *
+     * @return the File &gt; Save JSON menu item
+     */
     public MenuItem getSave() {
         return save;
     }
 
-    /** @return File &gt; Save JSON As */
+    /**
+     * Returns the File &gt; Save JSON As menu item.
+     *
+     * @return the File &gt; Save JSON As menu item
+     */
     public MenuItem getSaveAs() {
         return saveAs;
     }
 
-    /** @return File &gt; Export PNG */
+    /**
+     * Returns the File &gt; Export PNG menu item.
+     *
+     * @return the File &gt; Export PNG menu item
+     */
     public MenuItem getExportPng() {
         return exportPng;
     }
 
-    /** @return File &gt; Exit */
+    /**
+     * Returns the File &gt; Exit menu item.
+     *
+     * @return the File &gt; Exit menu item
+     */
     public MenuItem getExit() {
         return exit;
     }
 
-    /** @return Edit &gt; Undo */
+    /**
+     * Returns the Edit &gt; Undo menu item.
+     *
+     * @return the Edit &gt; Undo menu item
+     */
     public MenuItem getUndo() {
         return undo;
     }
 
-    /** @return Edit &gt; Redo */
+    /**
+     * Returns the Edit &gt; Redo menu item.
+     *
+     * @return the Edit &gt; Redo menu item
+     */
     public MenuItem getRedo() {
         return redo;
     }
 
-    /** @return Edit &gt; Rotate 90° */
+    /**
+     * Returns the Edit &gt; Rotate 90° menu item.
+     *
+     * @return the Edit &gt; Rotate 90° menu item
+     */
     public MenuItem getRotateItem() {
         return rotate;
     }
 
-    /** @return Edit &gt; Delete Selected */
+    /**
+     * Returns the Edit &gt; Delete Selected menu item.
+     *
+     * @return the Edit &gt; Delete Selected menu item
+     */
     public MenuItem getDelete() {
         return delete;
     }
 
-    /** @return Edit &gt; Clear Room */
+    /**
+     * Returns the Edit &gt; Clear Room menu item.
+     *
+     * @return the Edit &gt; Clear Room menu item
+     */
     public MenuItem getClearRoom() {
         return clearRoom;
     }
 
-    /** @return View &gt; Show Grid */
+    /**
+     * Returns the View &gt; Show Grid menu item.
+     *
+     * @return the View &gt; Show Grid menu item
+     */
     public CheckMenuItem getShowGrid() {
         return showGrid;
     }
 
-    /** @return View &gt; Feng Shui Overlay */
+    /**
+     * Returns the View &gt; Feng Shui Overlay menu item.
+     *
+     * @return the View &gt; Feng Shui Overlay menu item
+     */
     public CheckMenuItem getFengShuiOverlay() {
         return fengShuiOverlay;
     }
 
-    /** @return View &gt; Reset Zoom */
+    /**
+     * Returns the View &gt; Reset Zoom menu item.
+     *
+     * @return the View &gt; Reset Zoom menu item
+     */
     public MenuItem getResetZoom() {
         return resetZoom;
     }
 
-    /** @return Help &gt; Controls &amp; Shortcuts */
+    /**
+     * Returns the Help &gt; Controls &amp; Shortcuts menu item.
+     *
+     * @return the Help &gt; Controls &amp; Shortcuts menu item
+     */
     public MenuItem getControls() {
         return controls;
     }
 
-    /** @return Help &gt; About */
+    /**
+     * Returns the Help &gt; About menu item.
+     *
+     * @return the Help &gt; About menu item
+     */
     public MenuItem getAbout() {
         return about;
     }

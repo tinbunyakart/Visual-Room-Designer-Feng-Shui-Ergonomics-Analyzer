@@ -17,6 +17,13 @@ public class NightstandRenderer implements ObjectRenderer<Nightstand> {
     private static final Color HANDLE = Color.web("#5a3f26");
 
     /**
+     * Creates a stateless nightstand renderer.
+     */
+    public NightstandRenderer() {
+        super();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

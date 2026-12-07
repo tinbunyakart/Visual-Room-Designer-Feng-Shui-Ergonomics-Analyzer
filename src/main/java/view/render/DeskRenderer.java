@@ -17,6 +17,13 @@ public class DeskRenderer implements ObjectRenderer<Desk> {
     private static final Color FRONT = Color.web("#ff9f43");
 
     /**
+     * Creates a stateless desk renderer.
+     */
+    public DeskRenderer() {
+        super();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

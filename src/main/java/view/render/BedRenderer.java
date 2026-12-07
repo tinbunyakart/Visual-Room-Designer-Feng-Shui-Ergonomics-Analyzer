@@ -19,6 +19,13 @@ public class BedRenderer implements ObjectRenderer<Bed> {
     private static final double DOUBLE_BED_WIDTH = 120;
 
     /**
+     * Creates a stateless bed renderer.
+     */
+    public BedRenderer() {
+        super();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

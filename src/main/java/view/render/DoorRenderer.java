@@ -18,6 +18,13 @@ public class DoorRenderer implements ObjectRenderer<Door> {
     private static final Color SWEEP = Color.web("#8d6e4a", 0.07);
 
     /**
+     * Creates a stateless door renderer.
+     */
+    public DoorRenderer() {
+        super();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

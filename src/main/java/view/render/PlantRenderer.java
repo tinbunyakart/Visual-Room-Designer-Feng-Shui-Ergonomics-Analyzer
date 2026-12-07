@@ -18,6 +18,13 @@ public class PlantRenderer implements ObjectRenderer<Plant> {
     private static final int LEAF_COUNT = 7;
 
     /**
+     * Creates a stateless plant renderer.
+     */
+    public PlantRenderer() {
+        super();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

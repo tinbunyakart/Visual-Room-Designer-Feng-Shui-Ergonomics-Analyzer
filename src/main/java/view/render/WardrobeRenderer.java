@@ -17,6 +17,13 @@ public class WardrobeRenderer implements ObjectRenderer<Wardrobe> {
     private static final Color SWING = Color.web("#8d6e4a", 0.35);
 
     /**
+     * Creates a stateless wardrobe renderer.
+     */
+    public WardrobeRenderer() {
+        super();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

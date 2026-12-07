@@ -24,6 +24,13 @@ public class FloorLampRenderer implements ObjectRenderer<FloorLamp> {
     private static final double GLOW_FACTOR = 1.6;
 
     /**
+     * Creates a stateless floor lamp renderer.
+     */
+    public FloorLampRenderer() {
+        super();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

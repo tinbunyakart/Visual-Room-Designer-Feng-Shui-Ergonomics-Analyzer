@@ -15,6 +15,13 @@ public class SofaRenderer implements ObjectRenderer<Sofa> {
     private static final Color OUTLINE = Color.web("#2e6f68");
 
     /**
+     * Creates a stateless sofa renderer.
+     */
+    public SofaRenderer() {
+        super();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

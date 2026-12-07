@@ -19,6 +19,13 @@ public class ShoeRackRenderer implements ObjectRenderer<ShoeRack> {
     private static final Color FRONT = Color.web("#f59e0b");
 
     /**
+     * Creates a stateless shoe rack renderer.
+     */
+    public ShoeRackRenderer() {
+        super();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

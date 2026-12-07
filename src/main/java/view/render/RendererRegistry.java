@@ -45,6 +45,13 @@ public class RendererRegistry {
     private final Map<Class<?>, ObjectRenderer<?>> renderers = new HashMap<>();
 
     /**
+     * Creates an empty registry; use {@link #createDefault()} for one with every built-in renderer.
+     */
+    public RendererRegistry() {
+        super();
+    }
+
+    /**
      * Creates a registry with a renderer for every built-in object type.
      *
      * @return the populated registry

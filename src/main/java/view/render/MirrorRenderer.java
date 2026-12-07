@@ -17,6 +17,13 @@ public class MirrorRenderer implements ObjectRenderer<Mirror> {
     private static final Color FRONT = Color.web("#38bdf8");
 
     /**
+     * Creates a stateless mirror renderer.
+     */
+    public MirrorRenderer() {
+        super();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

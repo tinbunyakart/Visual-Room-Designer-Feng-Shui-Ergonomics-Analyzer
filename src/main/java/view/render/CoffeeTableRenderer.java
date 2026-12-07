@@ -16,6 +16,13 @@ public class CoffeeTableRenderer implements ObjectRenderer<CoffeeTable> {
     private static final Color MUG = Color.web("#ffffff");
 
     /**
+     * Creates a stateless coffee table renderer.
+     */
+    public CoffeeTableRenderer() {
+        super();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

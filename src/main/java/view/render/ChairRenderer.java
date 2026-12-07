@@ -14,6 +14,13 @@ public class ChairRenderer implements ObjectRenderer<Chair> {
     private static final Color OUTLINE = Color.web("#55687a");
 
     /**
+     * Creates a stateless chair renderer.
+     */
+    public ChairRenderer() {
+        super();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

@@ -15,6 +15,13 @@ public class WindowRenderer implements ObjectRenderer<Window> {
     private static final Color SILL = Color.web("#9fb8cc");
 
     /**
+     * Creates a stateless window renderer.
+     */
+    public WindowRenderer() {
+        super();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

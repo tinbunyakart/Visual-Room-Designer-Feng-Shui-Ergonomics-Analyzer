@@ -17,6 +17,13 @@ public class DiningTableRenderer implements ObjectRenderer<DiningTable> {
     private static final Color FRONT = Color.web("#ff9f43");
 
     /**
+     * Creates a stateless dining table renderer.
+     */
+    public DiningTableRenderer() {
+        super();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

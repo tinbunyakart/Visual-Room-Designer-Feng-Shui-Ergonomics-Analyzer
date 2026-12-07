@@ -18,6 +18,13 @@ public class AirPurifierRenderer implements ObjectRenderer<AirPurifier> {
     private static final Color STATUS = Color.web("#14b8a6");
 
     /**
+     * Creates a stateless air purifier renderer.
+     */
+    public AirPurifierRenderer() {
+        super();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

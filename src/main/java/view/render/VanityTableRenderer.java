@@ -22,6 +22,13 @@ public class VanityTableRenderer implements ObjectRenderer<VanityTable> {
     private static final Color FRONT = Color.web("#38bdf8");
 
     /**
+     * Creates a stateless vanity table renderer.
+     */
+    public VanityTableRenderer() {
+        super();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

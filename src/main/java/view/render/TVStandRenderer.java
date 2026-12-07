@@ -17,6 +17,13 @@ public class TVStandRenderer implements ObjectRenderer<TVStand> {
     private static final Color FRONT = Color.web("#60a5fa");
 
     /**
+     * Creates a stateless TV stand renderer.
+     */
+    public TVStandRenderer() {
+        super();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

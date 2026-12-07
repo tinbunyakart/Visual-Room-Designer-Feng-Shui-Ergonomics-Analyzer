@@ -17,6 +17,13 @@ public class BookshelfRenderer implements ObjectRenderer<Bookshelf> {
     };
 
     /**
+     * Creates a stateless bookshelf renderer.
+     */
+    public BookshelfRenderer() {
+        super();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

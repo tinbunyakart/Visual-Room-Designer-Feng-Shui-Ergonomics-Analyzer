@@ -16,6 +16,13 @@ public class RugRenderer implements ObjectRenderer<Rug> {
     private static final Color FRINGE = Color.web("#a0806f", 0.8);
 
     /**
+     * Creates a stateless rug renderer.
+     */
+    public RugRenderer() {
+        super();
+    }
+
+    /**
      * {@inheritDoc}
      */
     @Override

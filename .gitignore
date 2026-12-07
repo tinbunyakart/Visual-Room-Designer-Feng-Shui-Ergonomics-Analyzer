@@ -53,3 +53,6 @@ ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
 *.lnk
+
+### Release deliverable ###
+!release/*.jar
