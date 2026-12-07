@@ -2,7 +2,7 @@
 
 A 2D interior layout and room analysis application built with Java 25 and JavaFX. You design a room to scale on a snap-to-grid floor plan, drag and rotate furniture, doors and windows, and track the total cost against a budget. A built-in analyzer checks the layout against ergonomics and optional Feng Shui rules and gives it a live score from 0 to 100, with a suggested fix for each problem.
 
-Final project for Programming Methodology I (2110215), Chulalongkorn University. Full write-up: [Report.pdf](Report.pdf) · UML diagrams: [UML_LOGIC.png](UML_LOGIC.png), [UML_UI.png](UML_UI.png) · Javadoc: [tinbunyakart.github.io/Visual-Room-Designer-Feng-Shui-Ergonomics-Analyzer](https://tinbunyakart.github.io/Visual-Room-Designer-Feng-Shui-Ergonomics-Analyzer/)
+Final project for Programming Methodology I (2110215), Chulalongkorn University. Full write-up: [Report.pdf](Report.pdf) · UML diagrams: [see below](#uml-diagrams) · Javadoc: [tinbunyakart.github.io/Visual-Room-Designer-Feng-Shui-Ergonomics-Analyzer](https://tinbunyakart.github.io/Visual-Room-Designer-Feng-Shui-Ergonomics-Analyzer/)
 
 ## How to Use
 
@@ -133,7 +133,7 @@ src/main/java/
 │   ├── PlaceObjectCommand, DeleteObjectCommand, MoveObjectCommand,
 │   │   RotateObjectCommand, ResizeObjectCommand, SetPlacementCommand,
 │   │   RenameObjectCommand, SetPriceCommand, ClearRoomCommand
-│   └── CollisionDetector, PlacementHelper, RoomMetrics
+│   └── CollisionDetector, PlacementHelper, RoomMetrics, RuleText
 ├── util/
 │   ├── RoomSerializer           JSON save/load with Gson
 │   ├── RoomObjectTypeAdapter    polymorphic RoomObject adapter
@@ -142,7 +142,7 @@ src/main/java/
 │   ├── MainView, AppMenuBar, CanvasToolbar, PalettePanel, InspectorPanel,
 │   │   StatusBar, ScoreIndicator, ViolationCell, NewRoomDialog, Dialogs, Controls
 │   ├── RoomCanvasView           floor plan canvas, overlays and hit testing
-│   └── render/                  one ObjectRenderer per object type, RendererRegistry
+│   └── render/                  one ObjectRenderer per object type, RendererRegistry, RenderUtils
 └── controller/
     ├── EditorSession            shared observable editor state
     ├── MainController           menus, toolbar and shared actions
@@ -152,6 +152,28 @@ src/main/java/
 ```
 
 `model`, `logic` and `util` have no JavaFX dependencies, so they can be tested on their own without starting the UI. `view` and `controller` handle rendering and user input.
+
+## UML Diagrams
+
+The class diagrams are split by package so each one stays readable. Each diagram has a PlantUML source (`.puml`) next to its rendered image (`.png`) in the repository root.
+
+| Diagram | Contents |
+|---|---|
+| [UML_MODEL_CORE_1](UML_MODEL_CORE_1.png) | `RoomObject`, `Furniture`, `RoomStructure` and the `Rotatable`, `Collidable`, `Priceable` interfaces |
+| [UML_MODEL_CORE_2](UML_MODEL_CORE_2.png) | `Room`, `Rect`, `Door`, `Window` and `LightSource` |
+| [UML_MODEL_CORE_3](UML_MODEL_CORE_3.png) | `AnalysisResult`, `RuleViolation`, `Severity`, `Direction` and `ObjectType` |
+| [UML_MODEL_FURNITURE_1](UML_MODEL_FURNITURE_1.png) | `Bed`, `Desk`, `Wardrobe`, `Chair`, `Nightstand` |
+| [UML_MODEL_FURNITURE_2](UML_MODEL_FURNITURE_2.png) | `Sofa`, `Bookshelf`, `TVStand`, `CoffeeTable`, `DiningTable`, `Plant` |
+| [UML_MODEL_FURNITURE_SPEC](UML_MODEL_FURNITURE_SPEC.png) | `Mirror`, `VanityTable`, `Rug`, `FloorLamp`, `AirPurifier`, `ShoeRack` with `Reflective` and `LightSource` |
+| [UML_LOGIC_CORE](UML_LOGIC_CORE.png) | `RoomAnalyzer`, `RoomRule`, `RuleCategory`, `CollisionDetector`, `RoomMetrics`, `RuleText` |
+| [UML_LOGIC_RULES_1](UML_LOGIC_RULES_1.png) | `CollisionRule`, `WalkwayRule`, `DoorClearanceRule`, `DeskLightingRule`, `BudgetRule` |
+| [UML_LOGIC_RULES_2](UML_LOGIC_RULES_2.png) | `AirPurifierRule`, `ShoeRackPlacementRule`, `BedDoorFengShuiRule`, `MirrorBedFengShuiRule` |
+| [UML_LOGIC_COMMAND_1](UML_LOGIC_COMMAND_1.png) | `Command`, `RoomCommand`, `CommandHistory`, `PlaceObjectCommand`, `DeleteObjectCommand`, `ClearRoomCommand` |
+| [UML_LOGIC_COMMAND_2](UML_LOGIC_COMMAND_2.png) | Move, rotate, resize, placement, rename and price commands |
+| [UML_VIEW_UI_1](UML_VIEW_UI_1.png) | `MainView`, `AppMenuBar`, `CanvasToolbar`, `InspectorPanel`, dialogs and `Controls` |
+| [UML_VIEW_UI_2](UML_VIEW_UI_2.png) | `RoomCanvasView`, `PalettePanel`, `StatusBar`, `ScoreIndicator`, `ViolationCell` |
+| [UML_VIEW_RENDER_1](UML_VIEW_RENDER_1.png), [2](UML_VIEW_RENDER_2.png), [3](UML_VIEW_RENDER_3.png) | `ObjectRenderer`, the per-type renderers, `RendererRegistry` and `RenderUtils` |
+| [UML_APP_CONTROLLER](UML_APP_CONTROLLER.png) | `Launcher`, `MainApplication`, `EditorSession` and the four controllers |
 
 ## Design Notes
 
