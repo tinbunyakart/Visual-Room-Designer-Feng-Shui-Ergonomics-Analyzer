@@ -2,7 +2,7 @@
 
 A 2D interior layout and room analysis application built with Java 25 and JavaFX. You design a room to scale on a snap-to-grid floor plan, drag and rotate furniture, doors and windows, and track the total cost against a budget. A built-in analyzer checks the layout against ergonomics and optional Feng Shui rules and gives it a live score from 0 to 100, with a suggested fix for each problem.
 
-Final project for Programming Methodology I (2110215), Chulalongkorn University. Full write-up: [Report.pdf](Report.pdf) · UML diagrams: [see below](#uml-diagrams) · Javadoc: [tinbunyakart.github.io/Visual-Room-Designer-Feng-Shui-Ergonomics-Analyzer](https://tinbunyakart.github.io/Visual-Room-Designer-Feng-Shui-Ergonomics-Analyzer/)
+Final project for Programming Methodology I (2110215), Chulalongkorn University. Full write-up: [Visual Room Designer Report.pdf](Visual%20Room%20Designer%20Report.pdf) · UML diagrams: [see below](#uml-diagrams) · Javadoc: [tinbunyakart.github.io/Visual-Room-Designer-Feng-Shui-Ergonomics-Analyzer](https://tinbunyakart.github.io/Visual-Room-Designer-Feng-Shui-Ergonomics-Analyzer/)
 
 ## How to Use
 
