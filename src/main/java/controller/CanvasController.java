@@ -90,6 +90,9 @@ public class CanvasController {
 
     private void onMousePressed(MouseEvent e) {
         canvasView.getCanvas().requestFocus();
+        // The enclosing ScrollPane grabs focus on every mouse press, which would stop R/Delete
+        // from reaching the canvas, so the press must not bubble up to it.
+        e.consume();
         if (e.getButton() != MouseButton.PRIMARY) {
             return;
         }
