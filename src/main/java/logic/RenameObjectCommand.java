@@ -31,7 +31,7 @@ public class RenameObjectCommand extends RoomCommand {
     @Override
     public boolean execute() {
         RoomObject target = findTarget();
-        if (target == null || newName == null || newName.isBlank() || newName.equals(target.getName())) {
+        if (target == null || newName == null || newName.isBlank() || newName.strip().equals(target.getName())) {
             return false;
         }
         oldName = target.getName();

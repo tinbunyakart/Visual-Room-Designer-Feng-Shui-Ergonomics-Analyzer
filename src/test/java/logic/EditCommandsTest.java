@@ -54,6 +54,7 @@ class EditCommandsTest {
         assertEquals("Bed", bed.getName());
         assertFalse(history.execute(new RenameObjectCommand(room, bed.getId(), " ")));
         assertFalse(history.execute(new RenameObjectCommand(room, bed.getId(), "Bed")));
+        assertFalse(history.execute(new RenameObjectCommand(room, bed.getId(), " Bed ")));
     }
 
     @Test

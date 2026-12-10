@@ -32,8 +32,8 @@ public class InspectorPanel extends VBox {
     private final Label objectType = new Label();
     private final Label noSelection = new Label("Select an object on the canvas, or add one from the palette.");
     private final TextField nameField = new TextField();
-    private final Spinner<Double> widthSpinner = Controls.numberSpinner(10, 2000, 100, 5);
-    private final Spinner<Double> heightSpinner = Controls.numberSpinner(5, 2000, 100, 5);
+    private final Spinner<Double> widthSpinner = Controls.numberSpinner(10, NewRoomDialog.MAX_SIDE, 100, 5);
+    private final Spinner<Double> heightSpinner = Controls.numberSpinner(5, NewRoomDialog.MAX_SIDE, 100, 5);
     private final Spinner<Double> priceSpinner = Controls.numberSpinner(0, 10_000_000, 0, 100);
     private final Label rotationLabel = new Label();
     private final Button rotateButton = new Button("Rotate 90°");

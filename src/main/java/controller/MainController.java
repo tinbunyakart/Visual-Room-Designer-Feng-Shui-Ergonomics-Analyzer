@@ -79,8 +79,11 @@ public class MainController {
         inspector.install();
         installMenus();
         installToolbar();
-        view.getPalette().setOnTypeChosen(type ->
-                placeNewObject(type, session.getRoom().getWidth() / 2, session.getRoom().getHeight() / 2));
+        view.getPalette().setOnTypeChosen(type -> {
+            placeNewObject(type, session.getRoom().getWidth() / 2, session.getRoom().getHeight() / 2);
+            // Clicking a tile leaves focus on the palette, so give it back to the canvas for R / Delete.
+            canvasView.getCanvas().requestFocus();
+        });
 
         session.revisionProperty().addListener((obs, old, value) -> refresh());
         session.roomProperty().addListener((obs, old, room) -> {
