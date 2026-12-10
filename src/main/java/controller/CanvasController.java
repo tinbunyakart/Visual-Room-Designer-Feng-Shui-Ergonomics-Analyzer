@@ -139,7 +139,8 @@ public class CanvasController {
                 ny = GridSnapper.snap(ny, toolbar.getGridSize());
             }
             rotation = o.getRotation();
-            bounds = footprint(o, nx, ny, rotation);
+            // Stop at the walls instead of letting the item leave the room (which would cancel the move).
+            bounds = PlacementHelper.clampInside(room(), footprint(o, nx, ny, rotation));
         }
         boolean invalid = !room().isInside(bounds) || !CollisionDetector.findCollisions(room(), o, bounds).isEmpty();
         canvasView.setPreview(new RoomCanvasView.Preview(o.getId(), bounds, rotation, invalid));
